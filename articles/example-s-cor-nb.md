@@ -50,9 +50,9 @@ Summary of the results of
 `#> Semipartial correlations`\
 `#> type = "pc"`\
 `#>            est     se    R   2.5%  97.5%`\
-`#> NARTIC  0.4312 0.0695 5000 0.2831 0.5597`\
-`#> PCTGRT  0.3430 0.0723 5000 0.1943 0.4758`\
-`#> PCTSUPP 0.2385 0.0709 5000 0.0901 0.3696`
+`#> NARTIC  0.4312 0.0696 5000 0.2867 0.5601`\
+`#> PCTGRT  0.3430 0.0729 5000 0.1886 0.4768`\
+`#> PCTSUPP 0.2385 0.0722 5000 0.0876 0.3725`
 
 #### Bias Corrected Confidence Intervals
 
@@ -64,9 +64,9 @@ Summary of the results of
 `#> Semipartial correlations`\
 `#> type = "bc"`\
 `#>            est     se    R   2.5%  97.5%`\
-`#> NARTIC  0.4312 0.0695 5000 0.3053 0.5749`\
-`#> PCTGRT  0.3430 0.0723 5000 0.2118 0.4954`\
-`#> PCTSUPP 0.2385 0.0709 5000 0.1025 0.3845`
+`#> NARTIC  0.4312 0.0696 5000 0.3063 0.5785`\
+`#> PCTGRT  0.3430 0.0729 5000 0.2029 0.4938`\
+`#> PCTSUPP 0.2385 0.0722 5000 0.1029 0.3918`
 
 #### Bias Corrected and Accelerated Confidence Intervals
 
@@ -78,9 +78,9 @@ Summary of the results of
 `#> Semipartial correlations`\
 `#> type = "bca"`\
 `#>            est     se    R   2.5%  97.5%`\
-`#> NARTIC  0.4312 0.0695 5000 0.3110 0.5836`\
-`#> PCTGRT  0.3430 0.0723 5000 0.2198 0.5095`\
-`#> PCTSUPP 0.2385 0.0709 5000 0.0993 0.3792`
+`#> NARTIC  0.4312 0.0696 5000 0.3127 0.5894`\
+`#> PCTGRT  0.3430 0.0729 5000 0.2144 0.5052`\
+`#> PCTSUPP 0.2385 0.0722 5000 0.1004 0.3852`
 
 ### coef
 
@@ -98,9 +98,9 @@ Return the sampling covariance matrix.
 \
 [`vcov`](https://rdrr.io/r/stats/vcov.html)`(``out``)`\
 `#>                NARTIC        PCTGRT       PCTSUPP`\
-`#> NARTIC   0.0048366931 -0.0004400988 -0.0006530270`\
-`#> PCTGRT  -0.0004400988  0.0052276055 -0.0007043332`\
-`#> PCTSUPP -0.0006530270 -0.0007043332  0.0050323332`
+`#> NARTIC   0.0048407770 -0.0002558521 -0.0006098323`\
+`#> PCTGRT  -0.0002558521  0.0053195190 -0.0008553293`\
+`#> PCTSUPP -0.0006098323 -0.0008553293  0.0052070998`
 
 ### confint
 
@@ -111,26 +111,26 @@ Return confidence intervals.
 \
 [`confint`](https://rdrr.io/r/stats/confint.html)`(``out``, level ``=`` ``0.95``, type ``=`` ``"pc"``)`\
 `#>              2.5 %    97.5 %`\
-`#> NARTIC  0.28314409 0.5597311`\
-`#> PCTGRT  0.19430507 0.4758278`\
-`#> PCTSUPP 0.09012629 0.3695515`
+`#> NARTIC  0.28667306 0.5601397`\
+`#> PCTGRT  0.18859095 0.4768362`\
+`#> PCTSUPP 0.08760479 0.3724814`
 
 #### Bias Corrected Confidence Intervals
 
 \
 [`confint`](https://rdrr.io/r/stats/confint.html)`(``out``, level ``=`` ``0.95``, type ``=`` ``"bc"``)`\
 `#>             2.5 %    97.5 %`\
-`#> NARTIC  0.3052715 0.5748944`\
-`#> PCTGRT  0.2117681 0.4953909`\
-`#> PCTSUPP 0.1024963 0.3844854`
+`#> NARTIC  0.3062723 0.5784887`\
+`#> PCTGRT  0.2028978 0.4938021`\
+`#> PCTSUPP 0.1028893 0.3918375`
 
 #### Bias Corrected and Accelerated Confidence Intervals
 
 \
 [`confint`](https://rdrr.io/r/stats/confint.html)`(``out``, level ``=`` ``0.95``, type ``=`` ``"bca"``)`\
-`#>              2.5 %    97.5 %`\
-`#> NARTIC  0.31102478 0.5836060`\
-`#> PCTGRT  0.21984354 0.5095333`\
-`#> PCTSUPP 0.09929505 0.3792018`
+`#>             2.5 %    97.5 %`\
+`#> NARTIC  0.3126768 0.5893621`\
+`#> PCTGRT  0.2144244 0.5052478`\
+`#> PCTSUPP 0.1003936 0.3851608`
 
 ## References
