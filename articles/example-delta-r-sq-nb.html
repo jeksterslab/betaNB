@@ -115,9 +115,9 @@ Function</a>.</p>
 <span><span class="co">#&gt; Improvement in R-squared</span></span>
 <span><span class="co">#&gt; type = "pc"</span></span>
 <span><span class="co">#&gt;            est     se    R   2.5%  97.5%</span></span>
-<span><span class="co">#&gt; NARTIC  0.1859 0.0592 5000 0.0809 0.3119</span></span>
-<span><span class="co">#&gt; PCTGRT  0.1177 0.0480 5000 0.0363 0.2233</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.0569 0.0339 5000 0.0080 0.1379</span></span></code></pre></div>
+<span><span class="co">#&gt; NARTIC  0.1859 0.0584 5000 0.0826 0.3084</span></span>
+<span><span class="co">#&gt; PCTGRT  0.1177 0.0479 5000 0.0351 0.2212</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.0569 0.0342 5000 0.0089 0.1416</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="bias-corrected-confidence-intervals">Bias Corrected Confidence Intervals<a class="anchor" aria-label="anchor" href="#bias-corrected-confidence-intervals"></a>
@@ -130,9 +130,9 @@ Function</a>.</p>
 <span><span class="co">#&gt; Improvement in R-squared</span></span>
 <span><span class="co">#&gt; type = "bc"</span></span>
 <span><span class="co">#&gt;            est     se    R   2.5%  97.5%</span></span>
-<span><span class="co">#&gt; NARTIC  0.1859 0.0592 5000 0.0934 0.3331</span></span>
-<span><span class="co">#&gt; PCTGRT  0.1177 0.0480 5000 0.0426 0.2375</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.0569 0.0339 5000 0.0103 0.1444</span></span></code></pre></div>
+<span><span class="co">#&gt; NARTIC  0.1859 0.0584 5000 0.0930 0.3365</span></span>
+<span><span class="co">#&gt; PCTGRT  0.1177 0.0479 5000 0.0449 0.2436</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.0569 0.0342 5000 0.0115 0.1497</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="bias-corrected-and-accelerated-confidence-intervals">Bias Corrected and Accelerated Confidence Intervals<a class="anchor" aria-label="anchor" href="#bias-corrected-and-accelerated-confidence-intervals"></a>
@@ -145,9 +145,9 @@ Function</a>.</p>
 <span><span class="co">#&gt; Improvement in R-squared</span></span>
 <span><span class="co">#&gt; type = "bca"</span></span>
 <span><span class="co">#&gt;            est     se    R   2.5%  97.5%</span></span>
-<span><span class="co">#&gt; NARTIC  0.1859 0.0592 5000 0.0971 0.3406</span></span>
-<span><span class="co">#&gt; PCTGRT  0.1177 0.0480 5000 0.0467 0.2484</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.0569 0.0339 5000 0.0093 0.1410</span></span></code></pre></div>
+<span><span class="co">#&gt; NARTIC  0.1859 0.0584 5000 0.0967 0.3444</span></span>
+<span><span class="co">#&gt; PCTGRT  0.1177 0.0479 5000 0.0488 0.2550</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.0569 0.0342 5000 0.0106 0.1452</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level3">
@@ -166,9 +166,9 @@ Function</a>.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/vcov.html" class="external-link">vcov</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                NARTIC        PCTGRT       PCTSUPP</span></span>
-<span><span class="co">#&gt; NARTIC   0.0035028054 -0.0002170483 -0.0002064006</span></span>
-<span><span class="co">#&gt; PCTGRT  -0.0002170483  0.0023059161 -0.0002263208</span></span>
-<span><span class="co">#&gt; PCTSUPP -0.0002064006 -0.0002263208  0.0011507416</span></span></code></pre></div>
+<span><span class="co">#&gt; NARTIC   0.0034122471 -0.0002333486 -0.0002440436</span></span>
+<span><span class="co">#&gt; PCTGRT  -0.0002333486  0.0022918770 -0.0002387901</span></span>
+<span><span class="co">#&gt; PCTSUPP -0.0002440436 -0.0002387901  0.0011694453</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="confint">confint<a class="anchor" aria-label="anchor" href="#confint"></a>
@@ -180,9 +180,9 @@ Function</a>.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">out</span>, level <span class="op">=</span> <span class="fl">0.95</span>, type <span class="op">=</span> <span class="st">"pc"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;               2.5 %    97.5 %</span></span>
-<span><span class="co">#&gt; NARTIC  0.080853781 0.3119084</span></span>
-<span><span class="co">#&gt; PCTGRT  0.036254790 0.2232846</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.007998708 0.1378970</span></span></code></pre></div>
+<span><span class="co">#&gt; NARTIC  0.082607947 0.3084274</span></span>
+<span><span class="co">#&gt; PCTGRT  0.035142310 0.2211990</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.008933971 0.1416223</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="bias-corrected-confidence-intervals-1">Bias Corrected Confidence Intervals<a class="anchor" aria-label="anchor" href="#bias-corrected-confidence-intervals-1"></a>
@@ -190,19 +190,19 @@ Function</a>.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">out</span>, level <span class="op">=</span> <span class="fl">0.95</span>, type <span class="op">=</span> <span class="st">"bc"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;              2.5 %    97.5 %</span></span>
-<span><span class="co">#&gt; NARTIC  0.09338083 0.3330943</span></span>
-<span><span class="co">#&gt; PCTGRT  0.04255205 0.2375274</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.01032183 0.1443997</span></span></code></pre></div>
+<span><span class="co">#&gt; NARTIC  0.09295184 0.3365411</span></span>
+<span><span class="co">#&gt; PCTGRT  0.04489128 0.2435761</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.01153462 0.1496983</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="bias-corrected-and-accelerated-confidence-intervals-1">Bias Corrected and Accelerated Confidence Intervals<a class="anchor" aria-label="anchor" href="#bias-corrected-and-accelerated-confidence-intervals-1"></a>
 </h4>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">out</span>, level <span class="op">=</span> <span class="fl">0.95</span>, type <span class="op">=</span> <span class="st">"bca"</span><span class="op">)</span></span>
-<span><span class="co">#&gt;               2.5 %    97.5 %</span></span>
-<span><span class="co">#&gt; NARTIC  0.097092385 0.3406158</span></span>
-<span><span class="co">#&gt; PCTGRT  0.046650969 0.2484091</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.009325285 0.1409897</span></span></code></pre></div>
+<span><span class="co">#&gt;              2.5 %    97.5 %</span></span>
+<span><span class="co">#&gt; NARTIC  0.09669400 0.3444127</span></span>
+<span><span class="co">#&gt; PCTGRT  0.04882025 0.2550006</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.01060204 0.1451780</span></span></code></pre></div>
 </div>
 </div>
 </div>
