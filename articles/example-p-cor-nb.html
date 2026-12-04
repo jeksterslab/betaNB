@@ -116,9 +116,9 @@ the BetaNB Function</a>.</p>
 <span><span class="co">#&gt; Squared partial correlations</span></span>
 <span><span class="co">#&gt; type = "pc"</span></span>
 <span><span class="co">#&gt;            est     se    R   2.5%  97.5%</span></span>
-<span><span class="co">#&gt; NARTIC  0.4874 0.0994 5000 0.2787 0.6669</span></span>
-<span><span class="co">#&gt; PCTGRT  0.3757 0.1077 5000 0.1574 0.5815</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.2254 0.1146 5000 0.0410 0.4817</span></span></code></pre></div>
+<span><span class="co">#&gt; NARTIC  0.4874 0.0976 5000 0.2926 0.6641</span></span>
+<span><span class="co">#&gt; PCTGRT  0.3757 0.1075 5000 0.1626 0.5805</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.2254 0.1126 5000 0.0442 0.4711</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="bias-corrected-confidence-intervals">Bias Corrected Confidence Intervals<a class="anchor" aria-label="anchor" href="#bias-corrected-confidence-intervals"></a>
@@ -131,9 +131,9 @@ the BetaNB Function</a>.</p>
 <span><span class="co">#&gt; Squared partial correlations</span></span>
 <span><span class="co">#&gt; type = "bc"</span></span>
 <span><span class="co">#&gt;            est     se    R   2.5%  97.5%</span></span>
-<span><span class="co">#&gt; NARTIC  0.4874 0.0994 5000 0.2602 0.6541</span></span>
-<span><span class="co">#&gt; PCTGRT  0.3757 0.1077 5000 0.1536 0.5761</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.2254 0.1146 5000 0.0411 0.4817</span></span></code></pre></div>
+<span><span class="co">#&gt; NARTIC  0.4874 0.0976 5000 0.2737 0.6523</span></span>
+<span><span class="co">#&gt; PCTGRT  0.3757 0.1075 5000 0.1607 0.5794</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.2254 0.1126 5000 0.0430 0.4693</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="bias-corrected-and-accelerated-confidence-intervals">Bias Corrected and Accelerated Confidence Intervals<a class="anchor" aria-label="anchor" href="#bias-corrected-and-accelerated-confidence-intervals"></a>
@@ -146,9 +146,9 @@ the BetaNB Function</a>.</p>
 <span><span class="co">#&gt; Squared partial correlations</span></span>
 <span><span class="co">#&gt; type = "bca"</span></span>
 <span><span class="co">#&gt;            est     se    R   2.5%  97.5%</span></span>
-<span><span class="co">#&gt; NARTIC  0.4874 0.0994 5000 0.2605 0.6545</span></span>
-<span><span class="co">#&gt; PCTGRT  0.3757 0.1077 5000 0.1578 0.5820</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.2254 0.1146 5000 0.0267 0.4576</span></span></code></pre></div>
+<span><span class="co">#&gt; NARTIC  0.4874 0.0976 5000 0.2742 0.6526</span></span>
+<span><span class="co">#&gt; PCTGRT  0.3757 0.1075 5000 0.1662 0.5866</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.2254 0.1126 5000 0.0330 0.4462</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level3">
@@ -167,9 +167,9 @@ the BetaNB Function</a>.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/vcov.html" class="external-link">vcov</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span></span>
 <span><span class="co">#&gt;              NARTIC       PCTGRT      PCTSUPP</span></span>
-<span><span class="co">#&gt; NARTIC  0.009888192 0.0014385651 0.0019817885</span></span>
-<span><span class="co">#&gt; PCTGRT  0.001438565 0.0116032371 0.0009511158</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.001981789 0.0009511158 0.0131253554</span></span></code></pre></div>
+<span><span class="co">#&gt; NARTIC  0.009517334 0.0014352981 0.0018387317</span></span>
+<span><span class="co">#&gt; PCTGRT  0.001435298 0.0115523110 0.0006096544</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.001838732 0.0006096544 0.0126723791</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="confint">confint<a class="anchor" aria-label="anchor" href="#confint"></a>
@@ -181,9 +181,9 @@ the BetaNB Function</a>.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">out</span>, level <span class="op">=</span> <span class="fl">0.95</span>, type <span class="op">=</span> <span class="st">"pc"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;              2.5 %    97.5 %</span></span>
-<span><span class="co">#&gt; NARTIC  0.27869096 0.6668614</span></span>
-<span><span class="co">#&gt; PCTGRT  0.15741393 0.5815028</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.04103247 0.4816503</span></span></code></pre></div>
+<span><span class="co">#&gt; NARTIC  0.29263521 0.6640874</span></span>
+<span><span class="co">#&gt; PCTGRT  0.16256587 0.5805089</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.04423262 0.4710860</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="bias-corrected-confidence-intervals-1">Bias Corrected Confidence Intervals<a class="anchor" aria-label="anchor" href="#bias-corrected-confidence-intervals-1"></a>
@@ -191,9 +191,9 @@ the BetaNB Function</a>.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">out</span>, level <span class="op">=</span> <span class="fl">0.95</span>, type <span class="op">=</span> <span class="st">"bc"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;              2.5 %    97.5 %</span></span>
-<span><span class="co">#&gt; NARTIC  0.26016960 0.6540687</span></span>
-<span><span class="co">#&gt; PCTGRT  0.15356902 0.5760645</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.04110932 0.4816698</span></span></code></pre></div>
+<span><span class="co">#&gt; NARTIC  0.27368907 0.6523243</span></span>
+<span><span class="co">#&gt; PCTGRT  0.16069924 0.5794179</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.04297319 0.4692677</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="bias-corrected-and-accelerated-confidence-intervals-1">Bias Corrected and Accelerated Confidence Intervals<a class="anchor" aria-label="anchor" href="#bias-corrected-and-accelerated-confidence-intervals-1"></a>
@@ -201,9 +201,9 @@ the BetaNB Function</a>.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">out</span>, level <span class="op">=</span> <span class="fl">0.95</span>, type <span class="op">=</span> <span class="st">"bca"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;              2.5 %    97.5 %</span></span>
-<span><span class="co">#&gt; NARTIC  0.26048103 0.6544599</span></span>
-<span><span class="co">#&gt; PCTGRT  0.15776153 0.5820405</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.02665619 0.4576292</span></span></code></pre></div>
+<span><span class="co">#&gt; NARTIC  0.27423020 0.6525934</span></span>
+<span><span class="co">#&gt; PCTGRT  0.16624337 0.5866155</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.03300443 0.4461517</span></span></code></pre></div>
 </div>
 </div>
 </div>
