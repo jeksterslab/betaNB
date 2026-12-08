@@ -76,9 +76,9 @@ summary(out, type = "pc")
 #> Improvement in R-squared
 #> type = "pc"
 #>            est     se    R   2.5%  97.5%
-#> NARTIC  0.1859 0.0594 5000 0.0825 0.3128
-#> PCTGRT  0.1177 0.0486 5000 0.0373 0.2272
-#> PCTSUPP 0.0569 0.0337 5000 0.0084 0.1365
+#> NARTIC  0.1859 0.0597 5000 0.0811 0.3137
+#> PCTGRT  0.1177 0.0486 5000 0.0361 0.2262
+#> PCTSUPP 0.0569 0.0333 5000 0.0087 0.1353
 ```
 
 #### Bias Corrected Confidence Intervals
@@ -92,9 +92,9 @@ summary(out, type = "bc")
 #> Improvement in R-squared
 #> type = "bc"
 #>            est     se    R   2.5%  97.5%
-#> NARTIC  0.1859 0.0594 5000 0.0939 0.3376
-#> PCTGRT  0.1177 0.0486 5000 0.0439 0.2421
-#> PCTSUPP 0.0569 0.0337 5000 0.0107 0.1432
+#> NARTIC  0.1859 0.0597 5000 0.0909 0.3319
+#> PCTGRT  0.1177 0.0486 5000 0.0466 0.2448
+#> PCTSUPP 0.0569 0.0333 5000 0.0109 0.1445
 ```
 
 #### Bias Corrected and Accelerated Confidence Intervals
@@ -108,9 +108,9 @@ summary(out, type = "bca")
 #> Improvement in R-squared
 #> type = "bca"
 #>            est     se    R   2.5%  97.5%
-#> NARTIC  0.1859 0.0594 5000 0.0975 0.3466
-#> PCTGRT  0.1177 0.0486 5000 0.0482 0.2566
-#> PCTSUPP 0.0569 0.0337 5000 0.0094 0.1399
+#> NARTIC  0.1859 0.0597 5000 0.0944 0.3420
+#> PCTGRT  0.1177 0.0486 5000 0.0501 0.2555
+#> PCTSUPP 0.0569 0.0333 5000 0.0101 0.1395
 ```
 
 ### coef
@@ -131,10 +131,10 @@ Return the sampling covariance matrix.
 
 ``` r
 vcov(out)
-#>                NARTIC       PCTGRT       PCTSUPP
-#> NARTIC   0.0035242068 -0.000368654 -0.0001854019
-#> PCTGRT  -0.0003686540  0.002362818 -0.0002112920
-#> PCTSUPP -0.0001854019 -0.000211292  0.0011372030
+#>                NARTIC        PCTGRT       PCTSUPP
+#> NARTIC   0.0035581595 -0.0002977774 -0.0002841733
+#> PCTGRT  -0.0002977774  0.0023626335 -0.0002842568
+#> PCTSUPP -0.0002841733 -0.0002842568  0.0011109568
 ```
 
 ### confint
@@ -147,9 +147,9 @@ Return confidence intervals.
 ``` r
 confint(out, level = 0.95, type = "pc")
 #>               2.5 %    97.5 %
-#> NARTIC  0.082486438 0.3128401
-#> PCTGRT  0.037293441 0.2272207
-#> PCTSUPP 0.008396038 0.1365146
+#> NARTIC  0.081115574 0.3137141
+#> PCTGRT  0.036060415 0.2261632
+#> PCTSUPP 0.008670305 0.1353078
 ```
 
 #### Bias Corrected Confidence Intervals
@@ -158,9 +158,9 @@ confint(out, level = 0.95, type = "pc")
 ``` r
 confint(out, level = 0.95, type = "bc")
 #>              2.5 %    97.5 %
-#> NARTIC  0.09392753 0.3375616
-#> PCTGRT  0.04392937 0.2421072
-#> PCTSUPP 0.01074127 0.1432431
+#> NARTIC  0.09093447 0.3318886
+#> PCTGRT  0.04655799 0.2447557
+#> PCTSUPP 0.01086529 0.1445042
 ```
 
 #### Bias Corrected and Accelerated Confidence Intervals
@@ -168,10 +168,10 @@ confint(out, level = 0.95, type = "bc")
 
 ``` r
 confint(out, level = 0.95, type = "bca")
-#>               2.5 %    97.5 %
-#> NARTIC  0.097537924 0.3465744
-#> PCTGRT  0.048230035 0.2566264
-#> PCTSUPP 0.009407513 0.1398755
+#>              2.5 %    97.5 %
+#> NARTIC  0.09442749 0.3420018
+#> PCTGRT  0.05010070 0.2554529
+#> PCTSUPP 0.01006569 0.1394972
 ```
 
 ## References

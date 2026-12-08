@@ -3,6 +3,11 @@ lapply(
   X = 1,
   FUN = function(i, text) {
     testthat::skip_on_cran()
+    # wild-validation.R in .setup/scripts/ defines validation_root
+    testthat::skip_if_not(
+      condition = exists(x = "validation_root"),
+      message = "run with .setup/scripts/wild-validation.R"
+    )
     config <- .WildValidationConfig(root = validation_root, n_rep = 2L, R = 49L)
     temporary <- tempfile(pattern = "betanb-validation-check-")
     dir.create(path = temporary)
