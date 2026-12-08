@@ -97,15 +97,15 @@ under squaring. It is not the interval of squared draws.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/SCorSqNB.html">SCorSqNB</a></span><span class="op">(</span><span class="va">nb</span>, level <span class="op">=</span> <span class="fl">0.95</span>, type <span class="op">=</span> <span class="st">"pc"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;               est       lower     upper</span></span>
-<span><span class="co">#&gt; NARTIC  0.1858925 0.080147389 0.3079011</span></span>
-<span><span class="co">#&gt; PCTGRT  0.1176542 0.036173453 0.2273038</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.0568722 0.007658916 0.1382697</span></span></code></pre></div>
+<span><span class="co">#&gt; NARTIC  0.1858925 0.083622198 0.3125540</span></span>
+<span><span class="co">#&gt; PCTGRT  0.1176542 0.036930051 0.2265368</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.0568722 0.009549414 0.1374251</span></span></code></pre></div>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/SCorSqNB.html">SCorSqNB</a></span><span class="op">(</span><span class="va">nb</span>, level <span class="op">=</span> <span class="fl">0.95</span>, type <span class="op">=</span> <span class="st">"bca"</span><span class="op">)</span></span>
-<span><span class="co">#&gt;               est       lower     upper</span></span>
-<span><span class="co">#&gt; NARTIC  0.1858925 0.096723277 0.3394672</span></span>
-<span><span class="co">#&gt; PCTGRT  0.1176542 0.046572247 0.2526620</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.0568722 0.008862863 0.1442498</span></span></code></pre></div>
+<span><span class="co">#&gt;               est      lower     upper</span></span>
+<span><span class="co">#&gt; NARTIC  0.1858925 0.09942385 0.3441553</span></span>
+<span><span class="co">#&gt; PCTGRT  0.1176542 0.04713581 0.2608819</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.0568722 0.01161667 0.1443936</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="cohens-f-squared">Cohen’s f-Squared<a class="anchor" aria-label="anchor" href="#cohens-f-squared"></a>
@@ -127,10 +127,10 @@ under squaring. It is not the interval of squared draws.</p>
 <span><span class="co">#&gt; Cohen's f-squared (fsq) and local f-squared</span></span>
 <span><span class="co">#&gt; type = "pc"</span></span>
 <span><span class="co">#&gt;            est     se    R   2.5%  97.5%</span></span>
-<span><span class="co">#&gt; fsq     4.1158 1.6445 5000 2.2573 8.6227</span></span>
-<span><span class="co">#&gt; NARTIC  0.9510 0.4188 5000 0.3919 2.0089</span></span>
-<span><span class="co">#&gt; PCTGRT  0.6019 0.3095 5000 0.1868 1.3785</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.2909 0.2267 5000 0.0363 0.9019</span></span></code></pre></div>
+<span><span class="co">#&gt; fsq     4.1158 1.7083 5000 2.2366 8.8730</span></span>
+<span><span class="co">#&gt; NARTIC  0.9510 0.4229 5000 0.4001 2.0298</span></span>
+<span><span class="co">#&gt; PCTGRT  0.6019 0.3125 5000 0.1946 1.4084</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.2909 0.2315 5000 0.0468 0.9273</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="coef">coef<a class="anchor" aria-label="anchor" href="#coef"></a>
@@ -145,11 +145,11 @@ under squaring. It is not the interval of squared draws.</p>
 </h3>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/vcov.html" class="external-link">vcov</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span></span>
-<span><span class="co">#&gt;               fsq     NARTIC      PCTGRT     PCTSUPP</span></span>
-<span><span class="co">#&gt; fsq     2.7045420 0.41121246 0.227752397 0.178899984</span></span>
-<span><span class="co">#&gt; NARTIC  0.4112125 0.17541735 0.026497627 0.018322418</span></span>
-<span><span class="co">#&gt; PCTGRT  0.2277524 0.02649763 0.095775250 0.006624863</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.1789000 0.01832242 0.006624863 0.051414479</span></span></code></pre></div>
+<span><span class="co">#&gt;               fsq     NARTIC     PCTGRT    PCTSUPP</span></span>
+<span><span class="co">#&gt; fsq     2.9182317 0.43769271 0.25017572 0.19849054</span></span>
+<span><span class="co">#&gt; NARTIC  0.4376927 0.17888216 0.03290069 0.02087884</span></span>
+<span><span class="co">#&gt; PCTGRT  0.2501757 0.03290069 0.09767039 0.01045654</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.1984905 0.02087884 0.01045654 0.05357852</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="confint">confint<a class="anchor" aria-label="anchor" href="#confint"></a>
@@ -157,10 +157,10 @@ under squaring. It is not the interval of squared draws.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">out</span>, level <span class="op">=</span> <span class="fl">0.95</span>, type <span class="op">=</span> <span class="st">"pc"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;              2.5 %   97.5 %</span></span>
-<span><span class="co">#&gt; fsq     2.25731041 8.622717</span></span>
-<span><span class="co">#&gt; NARTIC  0.39186822 2.008912</span></span>
-<span><span class="co">#&gt; PCTGRT  0.18684171 1.378497</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.03625533 0.901883</span></span></code></pre></div>
+<span><span class="co">#&gt; fsq     2.23658992 8.873040</span></span>
+<span><span class="co">#&gt; NARTIC  0.40005252 2.029820</span></span>
+<span><span class="co">#&gt; PCTGRT  0.19456237 1.408381</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.04677226 0.927324</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">

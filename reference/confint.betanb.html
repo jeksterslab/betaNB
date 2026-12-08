@@ -115,6 +115,9 @@ z_{\alpha_{k}}}{1 - \hat{a} \left( \hat{z}_{0} + z_{\alpha_{k}} \right)}
 where \(\hat{\theta}_{\left( -i \right)}\) is the jackknife estimate
 without observation \(i\) and \(\bar{\theta}_{\left( \cdot \right)}\)
 is their mean (Efron &amp; Tibshirani, 1993).
+Its limits are <code>NA</code> when \(p_{k}\) is undefined, for example, when every
+draw is larger than the estimate (\(\hat{z}_{0}\) is infinite), as can
+happen for a squared effect size near zero.
 Failed draws are dropped.
 The modified percentile interval (<code>type = "mpc"</code>) is described in
 <code><a href="DeltaRSqNB.html">DeltaRSqNB()</a></code>.</p>

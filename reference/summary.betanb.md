@@ -76,9 +76,11 @@ accelerated interval (`type = "bca"`) uses \$\$p\_{k} = \Phi \left(
 \hat{\theta}\_{\left( -i \right)} \right)^{2} \right\]^{3 / 2}},\$\$
 where \\(\hat{\theta}\_{\left( -i \right)}\\) is the jackknife estimate
 without observation \\(i\\) and \\(\bar{\theta}\_{\left( \cdot
-\right)}\\) is their mean (Efron & Tibshirani, 1993). Failed draws are
-dropped. The modified percentile interval (`type = "mpc"`) is described
-in
+\right)}\\) is their mean (Efron & Tibshirani, 1993). Its limits are
+`NA` when \\(p\_{k}\\) is undefined, for example, when every draw is
+larger than the estimate (\\(\hat{z}\_{0}\\) is infinite), as can happen
+for a squared effect size near zero. Failed draws are dropped. The
+modified percentile interval (`type = "mpc"`) is described in
 [`DeltaRSqNB()`](https://jeksterslab.github.io/betaNB/reference/DeltaRSqNB.md).
 
 ## References
