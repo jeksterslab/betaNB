@@ -88,6 +88,9 @@ print.betanb <- function(x,
 #' where \eqn{\hat{\theta}_{\left( -i \right)}} is the jackknife estimate
 #' without observation \eqn{i} and \eqn{\bar{\theta}_{\left( \cdot \right)}}
 #' is their mean (Efron & Tibshirani, 1993).
+#' Its limits are `NA` when \eqn{p_{k}} is undefined, for example, when every
+#' draw is larger than the estimate (\eqn{\hat{z}_{0}} is infinite), as can
+#' happen for a squared effect size near zero.
 #' Failed draws are dropped.
 #' The modified percentile interval (`type = "mpc"`) is described in
 #' [DeltaRSqNB()].
