@@ -1,5 +1,8 @@
 #' Bias Corrected and Accelerated Confidence Intervals
 #'
+#' A limit whose probability is undefined is `NA`, for example, when every
+#' draw is on one side of the estimate (`z0` is infinite).
+#'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
 #' @param thetahatstar Numeric vector.
@@ -27,13 +30,17 @@
   thetahatstar <- as.vector(x = thetahatstar)
   thetahatstar <- thetahatstar[stats::complete.cases(thetahatstar)]
   # type 7 quantiles in C++ (the arithmetic of stats::quantile())
-  ci <- .Quantile(
+  bca_probs <- .BCAProbs(
+    z0 = z0,
+    z1 = z1,
+    acceleration = acceleration
+  )
+  ci <- rep(x = NA_real_, times = length(x = bca_probs))
+  # .Quantile() stops at a missing probability
+  ok <- !is.na(x = bca_probs)
+  ci[ok] <- .Quantile(
     x = thetahatstar,
-    probs = .BCAProbs(
-      z0 = z0,
-      z1 = z1,
-      acceleration = acceleration
-    )
+    probs = bca_probs[ok]
   )
   .CIFormat(
     thetahatstar = thetahatstar,

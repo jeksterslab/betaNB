@@ -34,8 +34,11 @@
   objects are now matrices (one draw per row) instead of lists. `nb`
   objects also hold `es` and `es_jackknife`.
 - The internal copies from linearAlgebra 0.0.5 (a faster duplication matrix
-  and its inverse), nBootstrap 0.1.0 (quantiles in C++), strRegression
+  and its inverse), nBootstrap 0.1.1 (quantiles in C++), strRegression
   0.0.2, and processLM 0.0.11 are current.
+- A `"bca"` interval with an undefined adjusted probability (for example,
+  when every draw is larger than the estimate) is `NA` for that parameter,
+  and the help page says so. The other intervals are not affected.
 
 ## Documentation
 
