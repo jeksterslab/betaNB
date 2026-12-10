@@ -118,9 +118,9 @@ are generated using the <code><a href="../reference/BetaNB.html">BetaNB()</a></c
 <span><span class="co">#&gt; Standardized regression slopes</span></span>
 <span><span class="co">#&gt; type = "pc"</span></span>
 <span><span class="co">#&gt;            est     se    R   2.5%  97.5%</span></span>
-<span><span class="co">#&gt; NARTIC  0.4951 0.0733 5000 0.3548 0.6429</span></span>
-<span><span class="co">#&gt; PCTGRT  0.3915 0.0784 5000 0.2326 0.5426</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.2632 0.0789 5000 0.1054 0.4121</span></span></code></pre></div>
+<span><span class="co">#&gt; NARTIC  0.4951 0.0723 5000 0.3494 0.6354</span></span>
+<span><span class="co">#&gt; PCTGRT  0.3915 0.0761 5000 0.2390 0.5417</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.2632 0.0788 5000 0.1061 0.4124</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="bias-corrected-confidence-intervals">Bias Corrected Confidence Intervals<a class="anchor" aria-label="anchor" href="#bias-corrected-confidence-intervals"></a>
@@ -133,9 +133,9 @@ are generated using the <code><a href="../reference/BetaNB.html">BetaNB()</a></c
 <span><span class="co">#&gt; Standardized regression slopes</span></span>
 <span><span class="co">#&gt; type = "bc"</span></span>
 <span><span class="co">#&gt;            est     se    R   2.5%  97.5%</span></span>
-<span><span class="co">#&gt; NARTIC  0.4951 0.0733 5000 0.3466 0.6342</span></span>
-<span><span class="co">#&gt; PCTGRT  0.3915 0.0784 5000 0.2402 0.5475</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.2632 0.0789 5000 0.1086 0.4144</span></span></code></pre></div>
+<span><span class="co">#&gt; NARTIC  0.4951 0.0723 5000 0.3485 0.6337</span></span>
+<span><span class="co">#&gt; PCTGRT  0.3915 0.0761 5000 0.2424 0.5451</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.2632 0.0788 5000 0.1066 0.4127</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="bias-corrected-and-accelerated-confidence-intervals">Bias Corrected and Accelerated Confidence Intervals<a class="anchor" aria-label="anchor" href="#bias-corrected-and-accelerated-confidence-intervals"></a>
@@ -148,9 +148,9 @@ are generated using the <code><a href="../reference/BetaNB.html">BetaNB()</a></c
 <span><span class="co">#&gt; Standardized regression slopes</span></span>
 <span><span class="co">#&gt; type = "bca"</span></span>
 <span><span class="co">#&gt;            est     se    R   2.5%  97.5%</span></span>
-<span><span class="co">#&gt; NARTIC  0.4951 0.0733 5000 0.3486 0.6352</span></span>
-<span><span class="co">#&gt; PCTGRT  0.3915 0.0784 5000 0.2461 0.5545</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.2632 0.0789 5000 0.1023 0.4090</span></span></code></pre></div>
+<span><span class="co">#&gt; NARTIC  0.4951 0.0723 5000 0.3497 0.6354</span></span>
+<span><span class="co">#&gt; PCTGRT  0.3915 0.0761 5000 0.2482 0.5503</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.2632 0.0788 5000 0.0971 0.4065</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level3">
@@ -169,9 +169,9 @@ are generated using the <code><a href="../reference/BetaNB.html">BetaNB()</a></c
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/vcov.html" class="external-link">vcov</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span></span>
 <span><span class="co">#&gt;               NARTIC       PCTGRT      PCTSUPP</span></span>
-<span><span class="co">#&gt; NARTIC   0.005375060 -0.003420514 -0.001919430</span></span>
-<span><span class="co">#&gt; PCTGRT  -0.003420514  0.006138892 -0.001859368</span></span>
-<span><span class="co">#&gt; PCTSUPP -0.001919430 -0.001859368  0.006219052</span></span></code></pre></div>
+<span><span class="co">#&gt; NARTIC   0.005220211 -0.003104443 -0.001798342</span></span>
+<span><span class="co">#&gt; PCTGRT  -0.003104443  0.005791806 -0.002057147</span></span>
+<span><span class="co">#&gt; PCTSUPP -0.001798342 -0.002057147  0.006206365</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="confint">confint<a class="anchor" aria-label="anchor" href="#confint"></a>
@@ -183,9 +183,9 @@ are generated using the <code><a href="../reference/BetaNB.html">BetaNB()</a></c
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">out</span>, level <span class="op">=</span> <span class="fl">0.95</span>, type <span class="op">=</span> <span class="st">"pc"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;             2.5 %    97.5 %</span></span>
-<span><span class="co">#&gt; NARTIC  0.3547951 0.6428625</span></span>
-<span><span class="co">#&gt; PCTGRT  0.2326215 0.5425704</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.1053650 0.4121022</span></span></code></pre></div>
+<span><span class="co">#&gt; NARTIC  0.3494457 0.6353691</span></span>
+<span><span class="co">#&gt; PCTGRT  0.2390133 0.5416520</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.1060510 0.4124477</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="bias-corrected-confidence-intervals-1">Bias Corrected Confidence Intervals<a class="anchor" aria-label="anchor" href="#bias-corrected-confidence-intervals-1"></a>
@@ -193,19 +193,19 @@ are generated using the <code><a href="../reference/BetaNB.html">BetaNB()</a></c
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">out</span>, level <span class="op">=</span> <span class="fl">0.95</span>, type <span class="op">=</span> <span class="st">"bc"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;             2.5 %    97.5 %</span></span>
-<span><span class="co">#&gt; NARTIC  0.3465794 0.6341534</span></span>
-<span><span class="co">#&gt; PCTGRT  0.2402165 0.5475285</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.1086223 0.4144246</span></span></code></pre></div>
+<span><span class="co">#&gt; NARTIC  0.3485399 0.6336868</span></span>
+<span><span class="co">#&gt; PCTGRT  0.2424254 0.5450587</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.1065576 0.4126777</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="bias-corrected-and-accelerated-confidence-intervals-1">Bias Corrected and Accelerated Confidence Intervals<a class="anchor" aria-label="anchor" href="#bias-corrected-and-accelerated-confidence-intervals-1"></a>
 </h4>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">out</span>, level <span class="op">=</span> <span class="fl">0.95</span>, type <span class="op">=</span> <span class="st">"bca"</span><span class="op">)</span></span>
-<span><span class="co">#&gt;             2.5 %    97.5 %</span></span>
-<span><span class="co">#&gt; NARTIC  0.3485604 0.6351933</span></span>
-<span><span class="co">#&gt; PCTGRT  0.2460714 0.5545413</span></span>
-<span><span class="co">#&gt; PCTSUPP 0.1023245 0.4090419</span></span></code></pre></div>
+<span><span class="co">#&gt;              2.5 %    97.5 %</span></span>
+<span><span class="co">#&gt; NARTIC  0.34972556 0.6354012</span></span>
+<span><span class="co">#&gt; PCTGRT  0.24815471 0.5503091</span></span>
+<span><span class="co">#&gt; PCTSUPP 0.09709619 0.4065353</span></span></code></pre></div>
 </div>
 </div>
 </div>

@@ -116,8 +116,8 @@ the BetaNB Function</a>.</p>
 <span><span class="co">#&gt; R-squared and adjusted R-squared</span></span>
 <span><span class="co">#&gt; type = "pc"</span></span>
 <span><span class="co">#&gt;        est     se    R   2.5%  97.5%</span></span>
-<span><span class="co">#&gt; rsq 0.8045 0.0519 5000 0.6953 0.8978</span></span>
-<span><span class="co">#&gt; adj 0.7906 0.0556 5000 0.6736 0.8905</span></span></code></pre></div>
+<span><span class="co">#&gt; rsq 0.8045 0.0521 5000 0.6960 0.8968</span></span>
+<span><span class="co">#&gt; adj 0.7906 0.0559 5000 0.6743 0.8895</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="bias-corrected-confidence-intervals">Bias Corrected Confidence Intervals<a class="anchor" aria-label="anchor" href="#bias-corrected-confidence-intervals"></a>
@@ -130,8 +130,8 @@ the BetaNB Function</a>.</p>
 <span><span class="co">#&gt; R-squared and adjusted R-squared</span></span>
 <span><span class="co">#&gt; type = "bc"</span></span>
 <span><span class="co">#&gt;        est     se    R   2.5%  97.5%</span></span>
-<span><span class="co">#&gt; rsq 0.8045 0.0519 5000 0.6525 0.8796</span></span>
-<span><span class="co">#&gt; adj 0.7906 0.0556 5000 0.6276 0.8710</span></span></code></pre></div>
+<span><span class="co">#&gt; rsq 0.8045 0.0521 5000 0.6521 0.8789</span></span>
+<span><span class="co">#&gt; adj 0.7906 0.0559 5000 0.6273 0.8703</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="bias-corrected-and-accelerated-confidence-intervals">Bias Corrected and Accelerated Confidence Intervals<a class="anchor" aria-label="anchor" href="#bias-corrected-and-accelerated-confidence-intervals"></a>
@@ -144,8 +144,8 @@ the BetaNB Function</a>.</p>
 <span><span class="co">#&gt; R-squared and adjusted R-squared</span></span>
 <span><span class="co">#&gt; type = "bca"</span></span>
 <span><span class="co">#&gt;        est     se    R   2.5%  97.5%</span></span>
-<span><span class="co">#&gt; rsq 0.8045 0.0519 5000 0.6491 0.8779</span></span>
-<span><span class="co">#&gt; adj 0.7906 0.0556 5000 0.6241 0.8691</span></span></code></pre></div>
+<span><span class="co">#&gt; rsq 0.8045 0.0521 5000 0.6476 0.8775</span></span>
+<span><span class="co">#&gt; adj 0.7906 0.0559 5000 0.6224 0.8687</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level3">
@@ -163,9 +163,9 @@ the BetaNB Function</a>.</p>
 <p>Return the sampling covariance matrix.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/vcov.html" class="external-link">vcov</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span></span>
-<span><span class="co">#&gt;             rsq         adj</span></span>
-<span><span class="co">#&gt; rsq 0.002696922 0.002889559</span></span>
-<span><span class="co">#&gt; adj 0.002889559 0.003095956</span></span></code></pre></div>
+<span><span class="co">#&gt;             rsq        adj</span></span>
+<span><span class="co">#&gt; rsq 0.002717484 0.00291159</span></span>
+<span><span class="co">#&gt; adj 0.002911590 0.00311956</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="confint">confint<a class="anchor" aria-label="anchor" href="#confint"></a>
@@ -177,8 +177,8 @@ the BetaNB Function</a>.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">out</span>, level <span class="op">=</span> <span class="fl">0.95</span>, type <span class="op">=</span> <span class="st">"pc"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         2.5 %    97.5 %</span></span>
-<span><span class="co">#&gt; rsq 0.6953327 0.8978094</span></span>
-<span><span class="co">#&gt; adj 0.6735707 0.8905100</span></span></code></pre></div>
+<span><span class="co">#&gt; rsq 0.6960382 0.8968489</span></span>
+<span><span class="co">#&gt; adj 0.6743266 0.8894810</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="bias-corrected-confidence-intervals-1">Bias Corrected Confidence Intervals<a class="anchor" aria-label="anchor" href="#bias-corrected-confidence-intervals-1"></a>
@@ -186,17 +186,17 @@ the BetaNB Function</a>.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">out</span>, level <span class="op">=</span> <span class="fl">0.95</span>, type <span class="op">=</span> <span class="st">"bc"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         2.5 %    97.5 %</span></span>
-<span><span class="co">#&gt; rsq 0.6524534 0.8795653</span></span>
-<span><span class="co">#&gt; adj 0.6276287 0.8709628</span></span></code></pre></div>
+<span><span class="co">#&gt; rsq 0.6521464 0.8789022</span></span>
+<span><span class="co">#&gt; adj 0.6272997 0.8702523</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="bias-corrected-and-accelerated-confidence-intervals-1">Bias Corrected and Accelerated Confidence Intervals<a class="anchor" aria-label="anchor" href="#bias-corrected-and-accelerated-confidence-intervals-1"></a>
 </h4>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">out</span>, level <span class="op">=</span> <span class="fl">0.95</span>, type <span class="op">=</span> <span class="st">"bca"</span><span class="op">)</span></span>
-<span><span class="co">#&gt;         2.5 %   97.5 %</span></span>
-<span><span class="co">#&gt; rsq 0.6491474 0.877864</span></span>
-<span><span class="co">#&gt; adj 0.6240865 0.869140</span></span></code></pre></div>
+<span><span class="co">#&gt;         2.5 %    97.5 %</span></span>
+<span><span class="co">#&gt; rsq 0.6476024 0.8774616</span></span>
+<span><span class="co">#&gt; adj 0.6224311 0.8687089</span></span></code></pre></div>
 </div>
 </div>
 </div>
