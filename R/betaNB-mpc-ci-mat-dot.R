@@ -12,8 +12,10 @@
 #' nb <- NB(object = fit, R = 20, seed = 42)
 #' .MPCCIMat(object = DeltaRSqNB(object = nb), alpha = 0.05)
 #' @noRd
-.MPCCIMat <- function(object,
-                      alpha) {
+.MPCCIMat <- function(
+  object,
+  alpha
+) {
   if (!(object$fun %in% c("DeltaRSqNB", "DeltaRSqAdjNB"))) {
     stop(
       'type = "mpc" is available only for Delta R-squared (sr2), ',

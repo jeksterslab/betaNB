@@ -94,10 +94,12 @@
 #' @family Beta Nonparametric Bootstrap Functions
 #' @keywords betaNB std
 #' @export
-BetaNB <- function(object,
-                   alpha = c(0.05, 0.01, 0.001),
-                   std_y = TRUE,
-                   std_x = NULL) {
+BetaNB <- function(
+  object,
+  alpha = c(0.05, 0.01, 0.001),
+  std_y = TRUE,
+  std_x = NULL
+) {
   stopifnot(
     inherits(
       x = object,

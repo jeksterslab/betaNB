@@ -28,11 +28,13 @@
 #' @family Confidence Intervals Functions
 #' @keywords nBootstrap ci internal
 #' @noRd
-.CIMat <- function(thetahatstar,
-                   thetahat,
-                   alpha = c(0.05, 0.01, 0.001),
-                   type = "pc",
-                   jackknife = NULL) {
+.CIMat <- function(
+  thetahatstar,
+  thetahat,
+  alpha = c(0.05, 0.01, 0.001),
+  type = "pc",
+  jackknife = NULL
+) {
   probs <- .PCProbs(alpha = alpha)
   k <- dim(x = thetahatstar)[2]
   if (type %in% c("bc", "bca")) {

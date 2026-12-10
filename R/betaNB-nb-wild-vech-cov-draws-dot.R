@@ -33,12 +33,14 @@
 #' @family Beta Nonparametric Bootstrap Functions
 #' @keywords betaNB wild internal
 #' @noRd
-.NBWildVechCovDraws <- function(lm_process,
-                                R = 5000L,
-                                weights = "rademacher",
-                                hc = "hc3",
-                                x = "random",
-                                block = 1000L) {
+.NBWildVechCovDraws <- function(
+  lm_process,
+  R = 5000L,
+  weights = "rademacher",
+  hc = "hc3",
+  x = "random",
+  block = 1000L
+) {
   object <- lm_process$object
   n <- lm_process$n
   k <- lm_process$k

@@ -10,8 +10,10 @@
 #' @family Confidence Intervals Functions
 #' @keywords nBootstrap ci internal
 #' @noRd
-.BCProbs <- function(z0,
-                     z1) {
+.BCProbs <- function(
+  z0,
+  z1
+) {
   stats::pnorm(
     q = 2 * z0 + z1
   )

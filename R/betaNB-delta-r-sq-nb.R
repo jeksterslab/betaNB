@@ -129,9 +129,11 @@
 #' @family Beta Nonparametric Bootstrap Functions
 #' @keywords betaNB deltarsq
 #' @export
-DeltaRSqNB <- function(object,
-                       alpha = c(0.05, 0.01, 0.001),
-                       adj = FALSE) {
+DeltaRSqNB <- function(
+  object,
+  alpha = c(0.05, 0.01, 0.001),
+  adj = FALSE
+) {
   stopifnot(
     inherits(
       x = object,

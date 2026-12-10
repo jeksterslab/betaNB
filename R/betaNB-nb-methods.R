@@ -28,8 +28,10 @@
 #'
 #' @keywords methods
 #' @export
-print.nb <- function(x,
-                     ...) {
+print.nb <- function(
+  x,
+  ...
+) {
   cat("Call:\n")
   base::print(x = x$call)
   cat(

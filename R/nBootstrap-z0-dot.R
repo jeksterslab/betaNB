@@ -22,8 +22,10 @@
 #' @family Confidence Intervals Functions
 #' @keywords nBootstrap ci internal
 #' @noRd
-.Z0 <- function(thetahatstar,
-                thetahat) {
+.Z0 <- function(
+  thetahatstar,
+  thetahat
+) {
   # failed draws (NA) are dropped, as in the interval functions
   thetahatstar <- thetahatstar[!is.na(x = thetahatstar)]
   stats::qnorm(

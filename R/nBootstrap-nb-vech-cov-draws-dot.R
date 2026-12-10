@@ -24,9 +24,11 @@
 #' @family Bootstrap Functions
 #' @keywords nBootstrap internal
 #' @noRd
-.NBVechCovDraws <- function(x,
-                            R = 5000L,
-                            block = 1000L) {
+.NBVechCovDraws <- function(
+  x,
+  R = 5000L,
+  block = 1000L
+) {
   n <- dim(x = x)[1]
   # at most about 1e7 indices in memory at a time
   block <- max(

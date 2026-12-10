@@ -21,9 +21,11 @@
 #' @family Beta Nonparametric Bootstrap Functions
 #' @keywords betaNB ci internal
 #' @noRd
-.CI <- function(object,
-                alpha = NULL,
-                type = "pc") {
+.CI <- function(
+  object,
+  alpha = NULL,
+  type = "pc"
+) {
   if (is.null(x = alpha)) {
     alpha <- object$args$alpha
   }

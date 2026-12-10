@@ -17,8 +17,10 @@
 #' @family Beta Nonparametric Bootstrap Functions
 #' @keywords betaNB internal
 #' @noRd
-.NBES <- function(vechsigmacap,
-                  lm_process) {
+.NBES <- function(
+  vechsigmacap,
+  lm_process
+) {
   es <- .StrRegressionofVechSigmaMat(
     vechsigmacap = vechsigmacap,
     k = lm_process$k
