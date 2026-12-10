@@ -5,13 +5,18 @@ lapply(
     testthat::skip_on_cran()
     index <- seq_len(length.out = 80)
     basis <- qr.Q(qr = qr(x = cbind(
-      1, sin(x = index), cos(x = index),
-      sin(x = index / 3), cos(x = index / 4)
+      1,
+      sin(x = index),
+      cos(x = index),
+      sin(x = index / 3),
+      cos(x = index / 4)
     ))) * sqrt(x = 80)
     data <- data.frame(
       y = 0.9 * basis[, 2] + 0.3 * basis[, 3] +
         0.04 * basis[, 4] + basis[, 5],
-      x1 = basis[, 2], x2 = basis[, 3], x3 = basis[, 4]
+      x1 = basis[, 2],
+      x2 = basis[, 3],
+      x3 = basis[, 4]
     )
     fit <- stats::lm(formula = y ~ x1 + x2 + x3, data = data)
     nb <- NB(object = fit, R = 40L, seed = 712)
@@ -29,7 +34,9 @@ lapply(
         )
         testthat::expect_equal(
           object = unname(obj = stats::pf(
-            q = f_stat, df1 = 1, df2 = stats::df.residual(object = fit),
+            q = f_stat,
+            df1 = 1,
+            df2 = stats::df.residual(object = fit),
             lower.tail = FALSE
           )),
           expected = unname(obj = coefficient_table[, "Pr(>|t|)"])
@@ -49,13 +56,18 @@ lapply(
         testthat::expect_true(object = all(mpc[, 4:7] >= 0 & mpc[, 4:7] <= 1))
         testthat::expect_equal(
           object = unname(obj = stats::confint(
-            object = out, parm = "x2", level = 0.999, type = "mpc"
+            object = out,
+            parm = "x2",
+            level = 0.999,
+            type = "mpc"
           )[, 1]),
           expected = 0
         )
         testthat::expect_equal(
           object = unclass(x = summary(
-            object = out, alpha = 0.05, type = "mpc"
+            object = out,
+            alpha = 0.05,
+            type = "mpc"
           ))[, 4:5],
           expected = .CI(object = out, alpha = 0.05, type = "mpc")[, 4:5]
         )
@@ -82,7 +94,8 @@ lapply(
         )
         testthat::expect_equal(object = adjusted$est, expected = reference)
         testthat::expect_identical(
-          object = adjusted$fun, expected = "DeltaRSqAdjNB"
+          object = adjusted$fun,
+          expected = "DeltaRSqAdjNB"
         )
         testthat::expect_true(object = adjusted$est[["x3"]] < 0)
         testthat::expect_equal(
@@ -140,11 +153,14 @@ lapply(
         expected["x1", 4] <- 0.001
         expected["x3", 4] <- 0
         testthat::expect_equal(
-          object = .CI(object = controlled, type = "mpc"), expected = expected
+          object = .CI(object = controlled, type = "mpc"),
+          expected = expected
         )
         testthat::expect_equal(
           object = stats::confint(
-            object = controlled, level = 0.95, type = "mpc"
+            object = controlled,
+            level = 0.95,
+            type = "mpc"
           )[, 1],
           expected = expected[, 4]
         )
@@ -162,7 +178,9 @@ lapply(
         # At the test threshold itself the decision is nonsignificant.
         threshold <- stats::pf(
           q = .DeltaRSqF(lm_process = nb$lm_process)[["x2"]],
-          df1 = 1, df2 = nb$lm_process$df, lower.tail = FALSE
+          df1 = 1,
+          df2 = nb$lm_process$df,
+          lower.tail = FALSE
         )
         testthat::expect_identical(
           object = .CI(object = out, alpha = threshold, type = "mpc")["x2", 4],
@@ -192,7 +210,8 @@ lapply(
         testthat::expect_identical(object = .Random.seed, expected = rng)
         repeated <- NB(object = fit, R = 40L, seed = 712)
         testthat::expect_identical(
-          object = repeated$thetahatstar, expected = nb$thetahatstar
+          object = repeated$thetahatstar,
+          expected = nb$thetahatstar
         )
         testthat::expect_identical(
           object = DeltaRSqNB(object = repeated, adj = TRUE)$thetahatstar,
@@ -202,15 +221,20 @@ lapply(
           testthat::expect_equal(
             object = .CI(object = out, type = type),
             expected = .CIMat(
-              thetahatstar = out$thetahatstar, thetahat = out$est,
-              alpha = out$args$alpha, type = type, jackknife = out$jackknife
+              thetahatstar = out$thetahatstar,
+              thetahat = out$est,
+              alpha = out$args$alpha,
+              type = type,
+              jackknife = out$jackknife
             )
           )
           testthat::expect_equal(
             object = .CI(object = adjusted, type = type),
             expected = .CIMat(
-              thetahatstar = adjusted$thetahatstar, thetahat = adjusted$est,
-              alpha = adjusted$args$alpha, type = type,
+              thetahatstar = adjusted$thetahatstar,
+              thetahat = adjusted$est,
+              alpha = adjusted$args$alpha,
+              type = type,
               jackknife = adjusted$jackknife
             )
           )

@@ -1,13 +1,7 @@
 ## ---- test-betaNB-nb
 lapply(
   X = 1,
-  FUN = function(i,
-                 text,
-                 tol,
-                 n,
-                 p,
-                 beta,
-                 R) {
+  FUN = function(i, text, tol, n, p, beta, R) {
     testthat::skip_on_cran()
     message(text)
 

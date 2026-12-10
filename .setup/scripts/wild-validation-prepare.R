@@ -2,7 +2,9 @@
 # Usage: make -f .setup/scripts/wild-validation.mk wild-prepare
 root <- normalizePath(path = getwd())
 helpers <- list.files(
-  path = ".setup/tests-external/helpers", pattern = "\\.R$", full.names = TRUE
+  path = ".setup/tests-external/helpers",
+  pattern = "\\.R$",
+  full.names = TRUE
 )
 helper_env <- new.env(parent = globalenv())
 for (file in helpers) {
@@ -22,15 +24,20 @@ files <- c(
   "DESCRIPTION", "project.Rproj",
   list.files(path = "R", pattern = "\\.R$", full.names = TRUE),
   list.files(
-    path = "tests", pattern = "\\.R$", full.names = TRUE,
+    path = "tests",
+    pattern = "\\.R$",
+    full.names = TRUE,
     recursive = TRUE
   ),
   list.files(
-    path = ".setup/r-dependencies", pattern = "\\.R$",
-    recursive = TRUE, full.names = TRUE
+    path = ".setup/r-dependencies",
+    pattern = "\\.R$",
+    recursive = TRUE,
+    full.names = TRUE
   ),
   list.files(
-    path = ".setup/cpp", pattern = "\\.(cpp|h|hpp)$|^Makevars(\\.win)?$",
+    path = ".setup/cpp",
+    pattern = "\\.(cpp|h|hpp)$|^Makevars(\\.win)?$",
     full.names = TRUE
   ),
   list.files(path = "data", pattern = "\\.rda$", full.names = TRUE)
@@ -38,7 +45,9 @@ files <- c(
 for (file in files) {
   target <- file.path(build, file)
   dir.create(
-    path = dirname(path = target), recursive = TRUE, showWarnings = FALSE
+    path = dirname(path = target),
+    recursive = TRUE,
+    showWarnings = FALSE
   )
   if (!file.copy(from = file, to = target)) {
     stop("Cannot prepare validation build: ", file)
@@ -47,7 +56,9 @@ for (file in files) {
 rProject::Dependencies(path = build)
 dir.create(path = file.path(build, "src"))
 cpp <- list.files(
-  path = file.path(build, ".setup/cpp"), pattern = "\\.cpp$", full.names = TRUE
+  path = file.path(build, ".setup/cpp"),
+  pattern = "\\.cpp$",
+  full.names = TRUE
 )
 writeLines(
   text = unlist(x = lapply(X = cpp, FUN = readLines)),

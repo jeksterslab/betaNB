@@ -40,11 +40,13 @@
 #'
 #' @keywords methods
 #' @export
-print.betanb <- function(x,
-                         alpha = NULL,
-                         type = "pc",
-                         digits = 4,
-                         ...) {
+print.betanb <- function(
+  x,
+  alpha = NULL,
+  type = "pc",
+  digits = 4,
+  ...
+) {
   print.summary.betanb(
     x = summary.betanb(
       object = x,
@@ -151,11 +153,13 @@ print.betanb <- function(x,
 #'
 #' @keywords methods
 #' @export
-summary.betanb <- function(object,
-                           alpha = NULL,
-                           type = "pc",
-                           digits = 4,
-                           ...) {
+summary.betanb <- function(
+  object,
+  alpha = NULL,
+  type = "pc",
+  digits = 4,
+  ...
+) {
   ci <- .CI(
     object = object,
     alpha = alpha,
@@ -192,8 +196,10 @@ summary.betanb <- function(object,
 #' @noRd
 #' @keywords internal
 #' @exportS3Method print summary.betanb
-print.summary.betanb <- function(x,
-                                 ...) {
+print.summary.betanb <- function(
+  x,
+  ...
+) {
   print_summary <- attr(
     x = x,
     which = "print_summary"
@@ -281,8 +287,10 @@ print.summary.betanb <- function(x,
 #'
 #' @keywords methods
 #' @export
-vcov.betanb <- function(object,
-                        ...) {
+vcov.betanb <- function(
+  object,
+  ...
+) {
   object$vcov
 }
 
@@ -319,8 +327,10 @@ vcov.betanb <- function(object,
 #'
 #' @keywords methods
 #' @export
-coef.betanb <- function(object,
-                        ...) {
+coef.betanb <- function(
+  object,
+  ...
+) {
   object$est
 }
 
@@ -364,11 +374,13 @@ coef.betanb <- function(object,
 #'
 #' @keywords methods
 #' @export
-confint.betanb <- function(object,
-                           parm = NULL,
-                           level = 0.95,
-                           type = "pc",
-                           ...) {
+confint.betanb <- function(
+  object,
+  parm = NULL,
+  level = 0.95,
+  type = "pc",
+  ...
+) {
   if (is.null(x = parm)) {
     parm <- seq_along(
       along.with = object$est

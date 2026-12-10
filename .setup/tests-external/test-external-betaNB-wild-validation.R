@@ -33,7 +33,8 @@ lapply(
       desc = paste(text, "seeds do not depend on run order or block size"),
       code = {
         grid <- expand.grid(
-          taskid = 1:8, repid = c(1L, 2L, 1000000L),
+          taskid = 1:8,
+          repid = c(1L, 2L, 1000000L),
           stream = 1:4
         )
         seeds <- vapply(
@@ -41,7 +42,8 @@ lapply(
           FUN = function(j) {
             .WildValidationSeed(
               taskid = grid$taskid[[j]],
-              repid = grid$repid[[j]], stream = grid$stream[[j]]
+              repid = grid$repid[[j]],
+              stream = grid$stream[[j]]
             )
           },
           FUN.VALUE = integer(length = 1)
@@ -61,12 +63,16 @@ lapply(
       desc = paste(text, "random predictors retain sample moment variation"),
       code = {
         data <- .WildValidationData(
-          condition = config$design[1, ], config = config, seed = 42
+          condition = config$design[1, ],
+          config = config,
+          seed = 42
         )
         testthat::expect_identical(
           object = data,
           expected = .WildValidationData(
-            condition = config$design[1, ], config = config, seed = 42
+            condition = config$design[1, ],
+            config = config,
+            seed = 42
           )
         )
         testthat::expect_false(object = all(colMeans(x = data[-1]) == 0))
@@ -74,11 +80,15 @@ lapply(
           object = all(diag(x = stats::cov(x = data[-1])) == 1)
         )
         hetero <- .WildValidationData(
-          condition = config$design[5, ], config = config, seed = 42
+          condition = config$design[5, ],
+          config = config,
+          seed = 42
         )
         testthat::expect_identical(object = data[-1], expected = hetero[-1])
         skew <- .WildValidationData(
-          condition = config$design[3, ], config = config, seed = 42
+          condition = config$design[3, ],
+          config = config,
+          seed = 42
         )
         testthat::expect_equal(object = dim(x = skew), expected = c(100L, 4L))
       }
@@ -89,20 +99,27 @@ lapply(
         seen <- list()
         sampler <- function(object, R, seed, type, x, hc, weights) {
           seen[[length(x = seen) + 1L]] <<- list(
-            data = stats::model.frame(formula = object), seed = seed,
-            type = type, x = x
+            data = stats::model.frame(formula = object),
+            seed = seed,
+            type = type,
+            x = x
           )
           stop("injected bootstrap failure")
         }
         cell <- .WildValidationCell(
-          config = config, taskid = 1L, repid = 1L, sampler = sampler
+          config = config,
+          taskid = 1L,
+          repid = 1L,
+          sampler = sampler
         )
         testthat::expect_length(object = seen, n = 3)
         testthat::expect_identical(
-          object = seen[[1]]$data, expected = seen[[2]]$data
+          object = seen[[1]]$data,
+          expected = seen[[2]]$data
         )
         testthat::expect_identical(
-          object = seen[[1]]$data, expected = seen[[3]]$data
+          object = seen[[1]]$data,
+          expected = seen[[3]]$data
         )
         testthat::expect_equal(object = nrow(x = cell$results), expected = 63)
         testthat::expect_true(
@@ -124,7 +141,8 @@ lapply(
         truth <- config$truth[rep(x = 7, times = 6), ]
         truth$truth <- 0.5
         rows <- .WildValidationResult(
-          truth = truth, estimate = 0.5,
+          truth = truth,
+          estimate = 0.5,
           lower = c(0.4, 0.6, 0.2, 0.4, 0.8, -0.1),
           upper = c(0.6, 0.8, 0.4, Inf, 0.7, 0.6)
         )
@@ -151,7 +169,8 @@ lapply(
         rows <- .WildValidationResult(
           truth = config$truth[rep(x = 7, times = 3), ],
           estimate = config$truth$truth[[7]],
-          lower = c(0, 0.9, NA_real_), upper = c(0.8, 1, NA_real_)
+          lower = c(0, 0.9, NA_real_),
+          upper = c(0.8, 1, NA_real_)
         )
         rows$taskid <- 1L
         rows$sampler <- "pairs"
@@ -159,7 +178,8 @@ lapply(
         rows$bootstrap_elapsed <- 1
         rows$interval_elapsed <- 0.01
         summary <- .WildValidationSummary(
-          cells = list(list(results = rows)), config = summary_config
+          cells = list(list(results = rows)),
+          config = summary_config
         )
         target <- summary[summary$taskid == 1 & summary$sampler == "pairs" &
           summary$type == "pc" & summary$effect == "rsq", ]
@@ -169,10 +189,12 @@ lapply(
         testthat::expect_equal(object = target$coverage_valid, expected = 0.5)
         testthat::expect_equal(object = target$coverage_all, expected = 1 / 3)
         testthat::expect_equal(
-          object = target$mcse_valid, expected = sqrt(x = 0.125)
+          object = target$mcse_valid,
+          expected = sqrt(x = 0.125)
         )
         testthat::expect_equal(
-          object = target$mean_width_valid, expected = 0.45
+          object = target$mean_width_valid,
+          expected = 0.45
         )
         testthat::expect_true(
           object = all(summary$missing[summary$taskid == 2] == 3)
@@ -189,11 +211,17 @@ lapply(
           stop("injected failure")
         }
         first <- .WildValidationRun(
-          config = config, output = output, taskids = 1L, repids = 1L,
+          config = config,
+          output = output,
+          taskids = 1L,
+          repids = 1L,
           sampler = sampler
         )
         second <- .WildValidationRun(
-          config = config, output = output, taskids = 1L, repids = 1L,
+          config = config,
+          output = output,
+          taskids = 1L,
+          repids = 1L,
           sampler = sampler
         )
         testthat::expect_equal(object = first$completed, expected = 1)
@@ -206,12 +234,16 @@ lapply(
         incompatible$R <- 99L
         testthat::expect_error(
           object = .WildValidationRun(
-            config = incompatible, output = output, taskids = 1L, repids = 1L
+            config = incompatible,
+            output = output,
+            taskids = 1L,
+            repids = 1L
           ),
           regexp = "Incompatible"
         )
         testthat::expect_identical(
-          object = tools::md5sum(files = path), expected = before
+          object = tools::md5sum(files = path),
+          expected = before
         )
         full <- readRDS(file = path)
         cell <- full
@@ -220,12 +252,16 @@ lapply(
         corrupt <- tools::md5sum(files = path)
         testthat::expect_error(
           object = .WildValidationRun(
-            config = config, output = output, taskids = 1L, repids = 1L
+            config = config,
+            output = output,
+            taskids = 1L,
+            repids = 1L
           ),
           regexp = "Incomplete"
         )
         testthat::expect_identical(
-          object = tools::md5sum(files = path), expected = corrupt
+          object = tools::md5sum(files = path),
+          expected = corrupt
         )
         testthat::expect_false(
           object = dir.exists(paths = file.path(output, ".running"))
@@ -234,7 +270,10 @@ lapply(
         saveRDS(object = full, file = path, compress = "xz")
         testthat::expect_error(
           object = .WildValidationRead(
-            file = path, config = config, taskid = 1L, repid = 1L
+            file = path,
+            config = config,
+            taskid = 1L,
+            repid = 1L
           ),
           regexp = "Malformed"
         )

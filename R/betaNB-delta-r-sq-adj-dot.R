@@ -13,10 +13,12 @@
 #' @examples
 #' .DeltaRSqAdj(delta_rsq = 0.01, rsq = 0.3, n = 100, p = 3)
 #' @noRd
-.DeltaRSqAdj <- function(delta_rsq,
-                         rsq,
-                         n,
-                         p) {
+.DeltaRSqAdj <- function(
+  delta_rsq,
+  rsq,
+  n,
+  p
+) {
   if (n <= p + 1) {
     stop(
       "Adjusted Delta R-squared requires positive residual ",

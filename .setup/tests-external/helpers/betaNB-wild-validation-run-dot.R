@@ -9,7 +9,10 @@
 #' @examples
 #' # The make smoke target selects task 1 and two replications.
 #' @noRd
-.WildValidationRun <- function(config, output, taskids = NULL, repids = NULL,
+.WildValidationRun <- function(config,
+                               output,
+                               taskids = NULL,
+                               repids = NULL,
                                sampler = betaNB::NB) {
   started <- proc.time()
   if (is.null(x = taskids)) {
@@ -19,16 +22,19 @@
     repids <- seq_len(length.out = config$n_rep)
   }
   stopifnot(
-    length(x = taskids) > 0, !anyDuplicated(x = taskids),
+    length(x = taskids) > 0,
+    !anyDuplicated(x = taskids),
     all(taskids %in% config$design$taskid),
-    length(x = repids) > 0, !anyDuplicated(x = repids),
+    length(x = repids) > 0,
+    !anyDuplicated(x = repids),
     all(repids >= 1 & repids <= config$n_rep & repids == floor(x = repids))
   )
   dir.create(path = output, recursive = TRUE, showWarnings = FALSE)
   lock <- file.path(output, ".running")
   if (!dir.create(path = lock, showWarnings = FALSE)) {
     stop(
-      "Validation lock exists: ", lock,
+      "Validation lock exists: ",
+      lock,
       ". Inspect the process before removing an abandoned lock."
     )
   }
@@ -56,18 +62,28 @@
   resumed <- 0L
   for (taskid in as.integer(x = taskids)) {
     for (repid in as.integer(x = repids)) {
-      path <- file.path(output, sprintf(
-        fmt = "task-%02d-rep-%07d.rds",
-        taskid, repid
-      ))
+      path <- file.path(
+        output,
+        sprintf(
+          fmt = "task-%02d-rep-%07d.rds",
+          taskid,
+          repid
+        )
+      )
       if (file.exists(file = path)) {
         invisible(x = .WildValidationRead(
-          file = path, config = config, taskid = taskid, repid = repid
+          file = path,
+          config = config,
+          taskid = taskid,
+          repid = repid
         ))
         resumed <- resumed + 1L
       } else {
         cell <- .WildValidationCell(
-          config = config, taskid = taskid, repid = repid, sampler = sampler
+          config = config,
+          taskid = taskid,
+          repid = repid,
+          sampler = sampler
         )
         partial <- tempfile(pattern = ".cell-", tmpdir = output)
         saveRDS(object = cell, file = partial, compress = "xz")
@@ -75,7 +91,10 @@
           stop("Validation cell exceeds 50 MB: ", partial)
         }
         invisible(x = .WildValidationRead(
-          file = partial, config = config, taskid = taskid, repid = repid
+          file = partial,
+          config = config,
+          taskid = taskid,
+          repid = repid
         ))
         if (!file.rename(from = partial, to = path)) {
           stop("Cannot atomically write validation cell: ", path)
@@ -86,7 +105,8 @@
     }
   }
   list(
-    completed = completed, resumed = resumed,
+    completed = completed,
+    resumed = resumed,
     elapsed = (proc.time() - started)[["elapsed"]]
   )
 }

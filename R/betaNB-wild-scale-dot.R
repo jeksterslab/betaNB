@@ -29,19 +29,23 @@
 #' @family Beta Nonparametric Bootstrap Functions
 #' @keywords betaNB wild internal
 #' @noRd
-.WildScale <- function(h,
-                       k,
-                       df,
-                       type = "hc3",
-                       g1 = 1,
-                       g2 = 1.5,
-                       constant = 0.7) {
+.WildScale <- function(
+  h,
+  k,
+  df,
+  type = "hc3",
+  g1 = 1,
+  g2 = 1.5,
+  constant = 0.7
+) {
   n <- length(x = h)
   if (type %in% c("hc2", "hc3", "hc4", "hc4m", "hc5")) {
     if (any(h >= 1 - sqrt(x = .Machine$double.eps))) {
       stop(
         paste0(
-          "A leverage equals 1; `hc = \"", type, "\"` cannot be used."
+          "A leverage equals 1; `hc = \"",
+          type,
+          "\"` cannot be used."
         )
       )
     }

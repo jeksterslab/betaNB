@@ -83,8 +83,10 @@
 #' @family Beta Nonparametric Bootstrap Functions
 #' @keywords betaNB pcor
 #' @export
-PCorNB <- function(object,
-                   alpha = c(0.05, 0.01, 0.001)) {
+PCorNB <- function(
+  object,
+  alpha = c(0.05, 0.01, 0.001)
+) {
   stopifnot(
     inherits(
       x = object,

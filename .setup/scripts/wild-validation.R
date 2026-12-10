@@ -4,12 +4,15 @@
 root <- normalizePath(path = getwd())
 args <- commandArgs(trailingOnly = TRUE)
 stopifnot(
-  length(x = args) == 1, args %in% c("check", "smoke", "run", "summary")
+  length(x = args) == 1,
+  args %in% c("check", "smoke", "run", "summary")
 )
 action <- args[[1]]
 helper_env <- new.env(parent = globalenv())
 for (file in list.files(
-  path = ".setup/tests-external/helpers", pattern = "\\.R$", full.names = TRUE
+  path = ".setup/tests-external/helpers",
+  pattern = "\\.R$",
+  full.names = TRUE
 )) {
   sys.source(file = file, envir = helper_env)
 }
@@ -32,7 +35,9 @@ helper_env$validation_root <- root
 if (action == "check") {
   testthat::test_file(
     path = ".setup/tests-external/test-external-betaNB-wild-validation.R",
-    reporter = "summary", env = helper_env, stop_on_failure = TRUE
+    reporter = "summary",
+    env = helper_env,
+    stop_on_failure = TRUE
   )
 } else {
   n_rep <- as.integer(x = Sys.getenv(x = "BETANB_WILD_REPS", unset = "1000"))
@@ -43,11 +48,14 @@ if (action == "check") {
   }
   output <- Sys.getenv(
     x = "BETANB_WILD_OUT",
-    unset = file.path(cache, if (action == "smoke") {
-      "smoke"
-    } else {
-      "run"
-    })
+    unset = file.path(
+      cache,
+      if (action == "smoke") {
+        "smoke"
+      } else {
+        "run"
+      }
+    )
   )
   if (action == "summary") {
     stored <- readRDS(file = file.path(output, "config.rds"))
@@ -55,7 +63,9 @@ if (action == "check") {
     draws <- stored$R
   }
   config <- helper_env$.WildValidationConfig(
-    root = root, n_rep = n_rep, R = draws
+    root = root,
+    n_rep = n_rep,
+    R = draws
   )
   if (action == "summary" && !identical(x = config, y = stored)) {
     stop("Stored results use a different configuration or source version.")
@@ -69,10 +79,14 @@ if (action == "check") {
     }
     first <- as.integer(x = Sys.getenv(x = "BETANB_WILD_FROM", unset = "1"))
     last <- as.integer(x = Sys.getenv(
-      x = "BETANB_WILD_TO", unset = as.character(x = n_rep)
+      x = "BETANB_WILD_TO",
+      unset = as.character(x = n_rep)
     ))
     stopifnot(
-      !is.na(x = first), !is.na(x = last), first >= 1, first <= last,
+      !is.na(x = first),
+      !is.na(x = last),
+      first >= 1,
+      first <= last,
       last <= n_rep
     )
     if (action == "smoke") {
@@ -81,7 +95,9 @@ if (action == "check") {
       last <- 2L
     }
     helper_env$validation_request <- list(
-      config = config, output = output, taskids = tasks,
+      config = config,
+      output = output,
+      taskids = tasks,
       repids = seq.int(from = first, to = last)
     )
     sys.source(
@@ -93,19 +109,26 @@ if (action == "check") {
     stop("Validation is running; summarize after the active run finishes.")
   }
   paths <- list.files(
-    path = output, pattern = "^task-[0-9]+-rep-[0-9]+\\.rds$", full.names = TRUE
+    path = output,
+    pattern = "^task-[0-9]+-rep-[0-9]+\\.rds$",
+    full.names = TRUE
   )
   cells <- lapply(
     X = paths,
     FUN = function(path) {
       fields <- strsplit(
         x = sub(
-          pattern = "\\.rds$", replacement = "", x = basename(path = path)
+          pattern = "\\.rds$",
+          replacement = "",
+          x = basename(path = path)
         ),
-        split = "-", fixed = TRUE
+        split = "-",
+        fixed = TRUE
       )[[1]]
       helper_env$.WildValidationRead(
-        file = path, config = config, taskid = as.integer(x = fields[[2]]),
+        file = path,
+        config = config,
+        taskid = as.integer(x = fields[[2]]),
         repid = as.integer(x = fields[[4]])
       )
     }
@@ -117,16 +140,23 @@ if (action == "check") {
     stop("Cannot atomically write summary.csv.")
   }
   timing <- if (length(x = cells) > 0) {
-    do.call(what = "rbind", args = lapply(
-      X = cells, FUN = function(cell) {
-        data.frame(
-          taskid = cell$taskid, repid = cell$repid, seconds = cell$elapsed
-        )
-      }
-    ))
+    do.call(
+      what = "rbind",
+      args = lapply(
+        X = cells,
+        FUN = function(cell) {
+          data.frame(
+            taskid = cell$taskid,
+            repid = cell$repid,
+            seconds = cell$elapsed
+          )
+        }
+      )
+    )
   } else {
     data.frame(
-      taskid = integer(length = 0), repid = integer(length = 0),
+      taskid = integer(length = 0),
+      repid = integer(length = 0),
       seconds = numeric(length = 0)
     )
   }
@@ -136,21 +166,30 @@ if (action == "check") {
     stop("Cannot atomically write timing.csv.")
   }
   cat("Saved summary: ", file.path(output, "summary.csv"), "\n", sep = "")
-  cat("Complete cells: ", length(x = cells), "; interval attempts: ",
+  cat(
+    "Complete cells: ",
+    length(x = cells),
+    "; interval attempts: ",
     sum(vapply(
-      X = cells, FUN = function(cell) {
+      X = cells,
+      FUN = function(cell) {
         nrow(x = cell$results)
       },
       FUN.VALUE = integer(length = 1)
-    )), "\n",
+    )),
+    "\n",
     sep = ""
   )
   if (action == "smoke") {
-    smoke_results <- do.call(what = "rbind", args = lapply(
-      X = cells, FUN = function(cell) {
-        cell$results
-      }
-    ))
+    smoke_results <- do.call(
+      what = "rbind",
+      args = lapply(
+        X = cells,
+        FUN = function(cell) {
+          cell$results
+        }
+      )
+    )
     if (length(x = cells) != 2 || any(!smoke_results$valid)) {
       stop(
         "Smoke execution has missing cells or failed/invalid intervals; ",
@@ -160,11 +199,14 @@ if (action == "check") {
     cat("Smoke execution: all 126 interval attempts are valid.\n")
     mean_seconds <- mean(x = timing$seconds)
     cat("Mean smoke cell seconds: ", mean_seconds, "\n", sep = "")
-    cat("Rough full-run hours (linear draw-count scaling, not a bound): ",
-      mean_seconds * 8000 * 1999 / 49 / 3600, "\n",
+    cat(
+      "Rough full-run hours (linear draw-count scaling, not a bound): ",
+      mean_seconds * 8000 * 1999 / 49 / 3600,
+      "\n",
       sep = ""
     )
-    cat("Smoke results do not establish coverage; ",
+    cat(
+      "Smoke results do not establish coverage; ",
       "benchmark n = 250 separately.\n",
       sep = ""
     )

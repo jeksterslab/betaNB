@@ -125,13 +125,15 @@
 #' @family Beta Nonparametric Bootstrap Functions
 #' @keywords betaNB nb
 #' @export
-NB <- function(object,
-               R = 5000L,
-               seed = NULL,
-               type = c("pairs", "wild"),
-               weights = c("rademacher", "mammen", "webb", "normal"),
-               hc = c("hc3", "hc0", "hc1", "hc2", "hc4", "hc4m", "hc5"),
-               x = c("random", "fixed")) {
+NB <- function(
+  object,
+  R = 5000L,
+  seed = NULL,
+  type = c("pairs", "wild"),
+  weights = c("rademacher", "mammen", "webb", "normal"),
+  hc = c("hc3", "hc0", "hc1", "hc2", "hc4", "hc4m", "hc5"),
+  x = c("random", "fixed")
+) {
   stopifnot(
     inherits(
       x = object,

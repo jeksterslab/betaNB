@@ -11,8 +11,10 @@
 #' @family Beta Nonparametric Bootstrap Functions
 #' @keywords betaNB internal
 #' @noRd
-.NBRSqAdj <- function(rsq,
-                      lm_process) {
+.NBRSqAdj <- function(
+  rsq,
+  lm_process
+) {
   rsq <- rsq[, 1]
   cbind(
     rsq = rsq,

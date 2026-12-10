@@ -10,7 +10,8 @@
 #' @noRd
 .WildValidationRead <- function(file, config, taskid, repid) {
   stopifnot(
-    taskid %in% config$design$taskid, repid >= 1,
+    taskid %in% config$design$taskid,
+    repid >= 1,
     repid <= config$n_rep
   )
   cell <- readRDS(file = file)
@@ -26,12 +27,15 @@
   )
   rows <- cell$results
   grid <- expand.grid(
-    sampler = config$samplers, type = config$types,
+    sampler = config$samplers,
+    type = config$types,
     target = seq_len(length.out = nrow(x = config$truth)),
     stringsAsFactors = FALSE
   )
   expected <- paste(
-    grid$sampler, grid$type, config$truth$effect[grid$target],
+    grid$sampler,
+    grid$type,
+    config$truth$effect[grid$target],
     config$truth$parameter[grid$target],
     sep = ":"
   )
@@ -43,7 +47,10 @@
     stop("Incomplete validation cell: ", file)
   }
   actual <- paste(
-    rows$sampler, rows$type, rows$effect, rows$parameter,
+    rows$sampler,
+    rows$type,
+    rows$effect,
+    rows$parameter,
     sep = ":"
   )
   valid <- rows$status == "ok" & is.finite(x = rows$estimate) &
@@ -65,7 +72,9 @@
     all(rows$taskid == taskid), all(rows$repid == repid),
     all(rows$attempt == 1L), all(rows$seed_boot == seeds),
     all(rows$seed_data == .WildValidationSeed(
-      taskid = taskid, repid = repid, stream = 1
+      taskid = taskid,
+      repid = repid,
+      stream = 1
     )),
     identical(x = rows$truth, y = config$truth$truth[truth_index]),
     identical(x = rows$minimum, y = config$truth$minimum[truth_index]),
@@ -89,7 +98,9 @@
     identical(x = rows$interval_above, y = valid & rows$lower > rows$truth),
     identical(
       x = rows$width,
-      y = ifelse(test = valid, yes = rows$upper - rows$lower,
+      y = ifelse(
+        test = valid,
+        yes = rows$upper - rows$lower,
         no = NA_real_
       )
     ),

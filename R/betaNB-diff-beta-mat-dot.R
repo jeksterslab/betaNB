@@ -12,8 +12,10 @@
 #' @family Beta Nonparametric Bootstrap Functions
 #' @keywords betaNB internal
 #' @noRd
-.DiffBetaMat <- function(betastar,
-                         lm_process) {
+.DiffBetaMat <- function(
+  betastar,
+  lm_process
+) {
   idx <- lm_process$dif_idx
   out <- betastar[, idx[1, ], drop = FALSE] -
     betastar[, idx[2, ], drop = FALSE]

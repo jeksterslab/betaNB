@@ -14,7 +14,9 @@
   condition <- config$design[config$design$taskid == taskid, ]
   seed_data <- .WildValidationSeed(taskid = taskid, repid = repid, stream = 1)
   data <- .WildValidationData(
-    condition = condition, config = config, seed = seed_data
+    condition = condition,
+    config = config,
+    seed = seed_data
   )
   fit <- tryCatch(
     expr = stats::lm(formula = y ~ x1 + x2 + x3, data = data),
@@ -24,13 +26,16 @@
   )
   results <- list()
   functions <- list(
-    beta = betaNB::BetaNB, sr = betaNB::SCorNB,
+    beta = betaNB::BetaNB,
+    sr = betaNB::SCorNB,
     rsq = betaNB::RSqNB
   )
   for (j in seq_along(along.with = config$samplers)) {
     name <- config$samplers[[j]]
     seed_boot <- .WildValidationSeed(
-      taskid = taskid, repid = repid, stream = j + 1
+      taskid = taskid,
+      repid = repid,
+      stream = j + 1
     )
     boot_start <- proc.time()
     nb <- if (inherits(x = fit, what = "error")) {
@@ -38,7 +43,9 @@
     } else {
       tryCatch(
         expr = sampler(
-          object = fit, R = config$R, seed = seed_boot,
+          object = fit,
+          R = config$R,
+          seed = seed_boot,
           type = if (j == 1) {
             "pairs"
           } else {
@@ -49,7 +56,8 @@
           } else {
             "random"
           },
-          hc = config$hc, weights = config$weights
+          hc = config$hc,
+          weights = config$weights
         ),
         error = function(e) {
           e
@@ -76,8 +84,10 @@
         } else {
           tryCatch(
             expr = stats::confint(
-              object = object, parm = targets$parameter,
-              level = 1 - config$alpha, type = type
+              object = object,
+              parm = targets$parameter,
+              level = 1 - config$alpha,
+              type = type
             ),
             error = function(e) {
               e
@@ -96,13 +106,16 @@
             "interval_error"
           }
           .WildValidationResult(
-            truth = targets, status = stage, error = conditionMessage(c = ci)
+            truth = targets,
+            status = stage,
+            error = conditionMessage(c = ci)
           )
         } else {
           .WildValidationResult(
             truth = targets,
             estimate = stats::coef(object = object)[targets$parameter],
-            lower = ci[, 1], upper = ci[, 2]
+            lower = ci[, 1],
+            upper = ci[, 2]
           )
         }
         rows$taskid <- taskid
@@ -119,7 +132,10 @@
     }
   }
   list(
-    config = config, taskid = taskid, repid = repid, attempt = 1L,
+    config = config,
+    taskid = taskid,
+    repid = repid,
+    attempt = 1L,
     data_signature = c(
       colMeans(x = data), as.vector(x = crossprod(x = as.matrix(x = data)))
     ),

@@ -9,17 +9,23 @@
 #' @noRd
 .WildValidationSummary <- function(cells, config) {
   rows <- if (length(x = cells) > 0) {
-    do.call(what = "rbind", args = lapply(
-      X = cells, FUN = function(cell) {
-        cell$results
-      }
-    ))
+    do.call(
+      what = "rbind",
+      args = lapply(
+        X = cells,
+        FUN = function(cell) {
+          cell$results
+        }
+      )
+    )
   } else {
     NULL
   }
   grid <- expand.grid(
-    taskid = config$design$taskid, sampler = config$samplers,
-    type = config$types, target = seq_len(length.out = nrow(x = config$truth)),
+    taskid = config$design$taskid,
+    sampler = config$samplers,
+    type = config$types,
+    target = seq_len(length.out = nrow(x = config$truth)),
     stringsAsFactors = FALSE
   )
   summaries <- lapply(
@@ -43,11 +49,18 @@
         NA_real_
       }
       data.frame(
-        taskid = key$taskid, sampler = key$sampler, type = key$type,
-        effect = truth$effect, parameter = truth$parameter, truth = truth$truth,
-        expected = config$n_rep, attempted = attempted,
-        missing = config$n_rep - attempted, valid = valid,
-        failed = attempted - valid, covered = covered,
+        taskid = key$taskid,
+        sampler = key$sampler,
+        type = key$type,
+        effect = truth$effect,
+        parameter = truth$parameter,
+        truth = truth$truth,
+        expected = config$n_rep,
+        attempted = attempted,
+        missing = config$n_rep - attempted,
+        valid = valid,
+        failed = attempted - valid,
+        covered = covered,
         coverage_valid = coverage,
         coverage_all = if (attempted > 0) {
           covered / attempted

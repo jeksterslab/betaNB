@@ -64,8 +64,10 @@
 #' @family Beta Nonparametric Bootstrap Functions
 #' @keywords betaNB diff
 #' @export
-DiffBetaNB <- function(object,
-                       alpha = c(0.05, 0.01, 0.001)) {
+DiffBetaNB <- function(
+  object,
+  alpha = c(0.05, 0.01, 0.001)
+) {
   stopifnot(
     inherits(
       x = object,

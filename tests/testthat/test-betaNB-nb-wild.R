@@ -1,10 +1,7 @@
 ## ---- test-betaNB-nb-wild
 lapply(
   X = 1,
-  FUN = function(i,
-                 text,
-                 n,
-                 R) {
+  FUN = function(i, text, n, R) {
     testthat::skip_on_cran()
     message(text)
 
@@ -186,7 +183,13 @@ lapply(
         for (x in c("random", "fixed")) {
           nb <- NB(object = object, R = 100, seed = 4, type = "wild", x = x)
           for (fun in c(
-            BetaNB, RSqNB, SCorNB, PCorNB, DeltaRSqNB, DiffBetaNB, FSqNB
+            BetaNB,
+            RSqNB,
+            SCorNB,
+            PCorNB,
+            DeltaRSqNB,
+            DiffBetaNB,
+            FSqNB
           )) {
             out <- fun(object = nb, alpha = 0.05)
             testthat::expect_true(

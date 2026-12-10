@@ -11,9 +11,11 @@
 #' @family Confidence Intervals Functions
 #' @keywords nBootstrap ci internal
 #' @noRd
-.BCAProbs <- function(z0,
-                      z1,
-                      acceleration) {
+.BCAProbs <- function(
+  z0,
+  z1,
+  acceleration
+) {
   stats::pnorm(
     q = z0 + (
       z0 + z1

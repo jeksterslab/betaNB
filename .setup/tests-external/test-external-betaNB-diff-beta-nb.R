@@ -1,13 +1,7 @@
 ## ---- test-external-betaNB-diff-beta-nb
 lapply(
   X = 1,
-  FUN = function(i,
-                 text,
-                 tol,
-                 n,
-                 p,
-                 beta,
-                 R) {
+  FUN = function(i, text, tol, n, p, beta, R) {
     message(text)
     set.seed(42)
     sigmacapx <- diag(p)
@@ -60,9 +54,11 @@ lapply(
       )
       x <- lm_process$sigmacap
       p_dif <- dim(lm_process$dif_idx)[2]
-      std <- .BetaStarofSigma(
-        sigmacap = x,
-        q = 1 / sqrt(diag(x)),
+      std <- .BetaStarofRho(
+        rhocap = .RhoofSigma(
+          x = x,
+          q = 1 / sqrt(diag(x))
+        ),
         k = lm_process$k
       )
       diff <- rep(x = 0.0, times = p_dif)

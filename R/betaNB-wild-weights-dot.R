@@ -18,8 +18,10 @@
 #' @family Beta Nonparametric Bootstrap Functions
 #' @keywords betaNB wild internal
 #' @noRd
-.WildWeights <- function(size,
-                         weights = "rademacher") {
+.WildWeights <- function(
+  size,
+  weights = "rademacher"
+) {
   switch(
     EXPR = weights,
     rademacher = sample(
