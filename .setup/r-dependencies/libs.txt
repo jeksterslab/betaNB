@@ -1,0 +1,6 @@
+dataSets
+linearAlgebra
+nBootstrap
+processLM
+rhoMatrix
+strRegression
