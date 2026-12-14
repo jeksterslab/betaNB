@@ -1,7 +1,7 @@
 ---
 title: "betaNB: Session"
 author: "Ivan Jacob Agaloos Pesigan"
-date: "2026-12-14 01:35:01 UTC"
+date: "2026-12-14 03:01:38 UTC"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{betaNB: Session}
@@ -482,7 +482,7 @@ utils::installed.packages()[, c("Package", "Version")]
 #> Socket(s):                               1
 #> Stepping:                                0
 #> Frequency boost:                         enabled
-#> CPU(s) scaling MHz:                      59%
+#> CPU(s) scaling MHz:                      58%
 #> CPU max MHz:                             5060.9761
 #> CPU min MHz:                             1219.5129
 #> BogoMIPS:                                4990.77
@@ -520,7 +520,7 @@ utils::installed.packages()[, c("Package", "Version")]
 
 ```
 #>                total        used        free      shared  buff/cache   available
-#> Mem:            44Gi       5.1Gi        30Gi        14Mi       9.1Gi        39Gi
+#> Mem:            44Gi       4.9Gi        29Gi        20Mi        10Gi        39Gi
 #> Swap:           22Gi          0B        22Gi
-#> Total:          66Gi       5.1Gi        53Gi
+#> Total:          66Gi       4.9Gi        52Gi
 ```
