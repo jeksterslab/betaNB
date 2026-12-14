@@ -116,8 +116,8 @@ the BetaNB Function</a>.</p>
 <span><span class="co">#&gt; R-squared and adjusted R-squared</span></span>
 <span><span class="co">#&gt; type = "pc"</span></span>
 <span><span class="co">#&gt;        est     se    R   2.5%  97.5%</span></span>
-<span><span class="co">#&gt; rsq 0.8045 0.0527 5000 0.6941 0.8983</span></span>
-<span><span class="co">#&gt; adj 0.7906 0.0565 5000 0.6722 0.8911</span></span></code></pre></div>
+<span><span class="co">#&gt; rsq 0.8045 0.0527 5000 0.6949 0.8976</span></span>
+<span><span class="co">#&gt; adj 0.7906 0.0565 5000 0.6731 0.8903</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="bias-corrected-confidence-intervals">Bias Corrected Confidence Intervals<a class="anchor" aria-label="anchor" href="#bias-corrected-confidence-intervals"></a>
@@ -130,8 +130,8 @@ the BetaNB Function</a>.</p>
 <span><span class="co">#&gt; R-squared and adjusted R-squared</span></span>
 <span><span class="co">#&gt; type = "bc"</span></span>
 <span><span class="co">#&gt;        est     se    R   2.5%  97.5%</span></span>
-<span><span class="co">#&gt; rsq 0.8045 0.0527 5000 0.6398 0.8784</span></span>
-<span><span class="co">#&gt; adj 0.7906 0.0565 5000 0.6141 0.8697</span></span></code></pre></div>
+<span><span class="co">#&gt; rsq 0.8045 0.0527 5000 0.6510 0.8820</span></span>
+<span><span class="co">#&gt; adj 0.7906 0.0565 5000 0.6261 0.8736</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="bias-corrected-and-accelerated-confidence-intervals">Bias Corrected and Accelerated Confidence Intervals<a class="anchor" aria-label="anchor" href="#bias-corrected-and-accelerated-confidence-intervals"></a>
@@ -144,8 +144,8 @@ the BetaNB Function</a>.</p>
 <span><span class="co">#&gt; R-squared and adjusted R-squared</span></span>
 <span><span class="co">#&gt; type = "bca"</span></span>
 <span><span class="co">#&gt;        est     se    R   2.5%  97.5%</span></span>
-<span><span class="co">#&gt; rsq 0.8045 0.0527 5000 0.6350 0.8767</span></span>
-<span><span class="co">#&gt; adj 0.7906 0.0565 5000 0.6089 0.8678</span></span></code></pre></div>
+<span><span class="co">#&gt; rsq 0.8045 0.0527 5000 0.6446 0.8799</span></span>
+<span><span class="co">#&gt; adj 0.7906 0.0565 5000 0.6192 0.8713</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level3">
@@ -164,8 +164,8 @@ the BetaNB Function</a>.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/vcov.html" class="external-link">vcov</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span></span>
 <span><span class="co">#&gt;             rsq         adj</span></span>
-<span><span class="co">#&gt; rsq 0.002776611 0.002974940</span></span>
-<span><span class="co">#&gt; adj 0.002974940 0.003187436</span></span></code></pre></div>
+<span><span class="co">#&gt; rsq 0.002776095 0.002974388</span></span>
+<span><span class="co">#&gt; adj 0.002974388 0.003186844</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="confint">confint<a class="anchor" aria-label="anchor" href="#confint"></a>
@@ -177,8 +177,8 @@ the BetaNB Function</a>.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">out</span>, level <span class="op">=</span> <span class="fl">0.95</span>, type <span class="op">=</span> <span class="st">"pc"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         2.5 %    97.5 %</span></span>
-<span><span class="co">#&gt; rsq 0.6940525 0.8983433</span></span>
-<span><span class="co">#&gt; adj 0.6721991 0.8910821</span></span></code></pre></div>
+<span><span class="co">#&gt; rsq 0.6948629 0.8976214</span></span>
+<span><span class="co">#&gt; adj 0.6730673 0.8903086</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="bias-corrected-confidence-intervals-1">Bias Corrected Confidence Intervals<a class="anchor" aria-label="anchor" href="#bias-corrected-confidence-intervals-1"></a>
@@ -186,8 +186,8 @@ the BetaNB Function</a>.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">out</span>, level <span class="op">=</span> <span class="fl">0.95</span>, type <span class="op">=</span> <span class="st">"bc"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         2.5 %    97.5 %</span></span>
-<span><span class="co">#&gt; rsq 0.6398147 0.8784090</span></span>
-<span><span class="co">#&gt; adj 0.6140872 0.8697239</span></span></code></pre></div>
+<span><span class="co">#&gt; rsq 0.6510213 0.8819801</span></span>
+<span><span class="co">#&gt; adj 0.6260943 0.8735501</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="bias-corrected-and-accelerated-confidence-intervals-1">Bias Corrected and Accelerated Confidence Intervals<a class="anchor" aria-label="anchor" href="#bias-corrected-and-accelerated-confidence-intervals-1"></a>
@@ -195,8 +195,8 @@ the BetaNB Function</a>.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">out</span>, level <span class="op">=</span> <span class="fl">0.95</span>, type <span class="op">=</span> <span class="st">"bca"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         2.5 %    97.5 %</span></span>
-<span><span class="co">#&gt; rsq 0.6349661 0.8766569</span></span>
-<span><span class="co">#&gt; adj 0.6088922 0.8678467</span></span></code></pre></div>
+<span><span class="co">#&gt; rsq 0.6446216 0.8798784</span></span>
+<span><span class="co">#&gt; adj 0.6192374 0.8712983</span></span></code></pre></div>
 </div>
 </div>
 </div>
