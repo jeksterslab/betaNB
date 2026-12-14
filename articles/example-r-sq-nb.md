@@ -50,8 +50,8 @@ Summary of the results of
 `#> R-squared and adjusted R-squared`\
 `#> type = "pc"`\
 `#>        est     se    R   2.5%  97.5%`\
-`#> rsq 0.8045 0.0523 5000 0.6941 0.8988`\
-`#> adj 0.7906 0.0560 5000 0.6723 0.8916`
+`#> rsq 0.8045 0.0527 5000 0.6941 0.8983`\
+`#> adj 0.7906 0.0565 5000 0.6722 0.8911`
 
 #### Bias Corrected Confidence Intervals
 
@@ -63,8 +63,8 @@ Summary of the results of
 `#> R-squared and adjusted R-squared`\
 `#> type = "bc"`\
 `#>        est     se    R   2.5%  97.5%`\
-`#> rsq 0.8045 0.0523 5000 0.6543 0.8800`\
-`#> adj 0.7906 0.0560 5000 0.6296 0.8714`
+`#> rsq 0.8045 0.0527 5000 0.6398 0.8784`\
+`#> adj 0.7906 0.0565 5000 0.6141 0.8697`
 
 #### Bias Corrected and Accelerated Confidence Intervals
 
@@ -76,8 +76,8 @@ Summary of the results of
 `#> R-squared and adjusted R-squared`\
 `#> type = "bca"`\
 `#>        est     se    R   2.5%  97.5%`\
-`#> rsq 0.8045 0.0523 5000 0.6470 0.8783`\
-`#> adj 0.7906 0.0560 5000 0.6218 0.8696`
+`#> rsq 0.8045 0.0527 5000 0.6350 0.8767`\
+`#> adj 0.7906 0.0565 5000 0.6089 0.8678`
 
 ### coef
 
@@ -95,8 +95,8 @@ Return the sampling covariance matrix.
 \
 [`vcov`](https://rdrr.io/r/stats/vcov.html)`(``out``)`\
 `#>             rsq         adj`\
-`#> rsq 0.002731801 0.002926930`\
-`#> adj 0.002926930 0.003135996`
+`#> rsq 0.002776611 0.002974940`\
+`#> adj 0.002974940 0.003187436`
 
 ### confint
 
@@ -107,23 +107,23 @@ Return confidence intervals.
 \
 [`confint`](https://rdrr.io/r/stats/confint.html)`(``out``, level ``=`` ``0.95``, type ``=`` ``"pc"``)`\
 `#>         2.5 %    97.5 %`\
-`#> rsq 0.6941365 0.8988388`\
-`#> adj 0.6722891 0.8916129`
+`#> rsq 0.6940525 0.8983433`\
+`#> adj 0.6721991 0.8910821`
 
 #### Bias Corrected Confidence Intervals
 
 \
 [`confint`](https://rdrr.io/r/stats/confint.html)`(``out``, level ``=`` ``0.95``, type ``=`` ``"bc"``)`\
 `#>         2.5 %    97.5 %`\
-`#> rsq 0.6542623 0.8799965`\
-`#> adj 0.6295668 0.8714248`
+`#> rsq 0.6398147 0.8784090`\
+`#> adj 0.6140872 0.8697239`
 
 #### Bias Corrected and Accelerated Confidence Intervals
 
 \
 [`confint`](https://rdrr.io/r/stats/confint.html)`(``out``, level ``=`` ``0.95``, type ``=`` ``"bca"``)`\
 `#>         2.5 %    97.5 %`\
-`#> rsq 0.6470233 0.8783319`\
-`#> adj 0.6218107 0.8696413`
+`#> rsq 0.6349661 0.8766569`\
+`#> adj 0.6088922 0.8678467`
 
 ## References
